@@ -1,5 +1,83 @@
 [
   {
+    "date": "2026-12-02",
+    "category": "Industry Trends",
+    "image": "daily-insights/ai-industry-2026-12-02-1",
+    "imageAlt": "Moody Hall computer lab",
+    "relatedServices": [
+      "education-consulting"
+    ],
+    "relatedArticles": [],
+    "title": "Scaling Instructional Design for Specialized Skills",
+    "summary": "Small businesses can effectively distribute specialized knowledge by shifting from live training to modular, digital-first learning frameworks.",
+    "sections": [
+      [
+        "Audit Your Tribal Knowledge",
+        "Start by identifying the repetitive questions employees ask during onboarding or project execution. If you find yourself explaining the same software workflow or communication protocol three times, that is a prime candidate for a modular lesson. Focus on documenting the logic behind a task rather than just the keystrokes. This creates a foundation where your institutional knowledge is searchable and accessible, preventing the bottleneck where only one expert can answer a specific functional question."
+      ],
+      [
+        "Develop Bite-Sized Learning Assets",
+        "Move away from lengthy, static handbooks that go unread. Instead, create two-minute video demonstrations or interactive checklists for specific technical tasks. For example, if a team needs to learn a new project management platform, create a quick guide focused solely on how to update status labels. By keeping content thin and actionable, you ensure that employees can solve their own technical hurdles in real time without waiting for a training session or a mentor to become available."
+      ],
+      [
+        "Implement Feedback-Driven Updates",
+        "Digital training materials must evolve as your business practices shift. Build a simple process where an employee can tag a lesson as outdated or confusing directly within your internal library. This feedback loop ensures your training content remains a living asset rather than a static document. Regularly review these tags to identify where your processes have changed or where your team needs additional clarity, allowing you to refine your instructional assets without rebuilding your entire curriculum from scratch."
+      ]
+    ],
+    "keyTakeaways": [
+      "Focus documentation on logic and reasoning rather than just procedural steps.",
+      "Use a feedback loop to keep training materials current and relevant to evolving workflows."
+    ],
+    "slug": "ai-industry-2026-12-02-1",
+    "readTime": "2 min read",
+    "aiGenerated": true,
+    "imageCredit": {
+      "title": "Moody Hall computer lab",
+      "creator": "Ben Schumin",
+      "url": "https://commons.wikimedia.org/w/index.php?curid=2057835",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/"
+    }
+  },
+  {
+    "date": "2026-12-02",
+    "category": "Industry Trends",
+    "image": "daily-insights/ai-industry-2026-12-02-2",
+    "imageAlt": "Geely assembly line in Beilun, Ningbo",
+    "relatedServices": [
+      "manufacturing-consulting"
+    ],
+    "relatedArticles": [],
+    "title": "Optimizing Equipment Utilization for Smaller Output",
+    "summary": "Achieve higher consistency in low-volume production by focusing on machine uptime and reducing changeover variability.",
+    "sections": [
+      [
+        "Prioritize Core Asset Maintenance",
+        "In a smaller shop, a single machine failure can halt your entire production schedule. Move from reactive repairs to proactive machine care by creating a visual maintenance log. Assign specific, simple tasks like cleaning sensors or lubricating tracks to the operator during low-demand hours. By treating equipment health as a daily operational rhythm, you prevent the common cycle of running machines until they break, which keeps your output steady and avoids the significant costs associated with emergency service calls."
+      ],
+      [
+        "Standardize the Changeover Process",
+        "If your shop frequently switches between different product runs, these transitions are likely where your efficiency drops. Create a 'kit' for each job that includes all necessary tools, materials, and settings stored in one location. For example, if you switch between two custom parts, having a pre-marked template or a list of preset coordinates reduces guesswork. Minimizing the time spent searching for tools or recalibrating equipment makes every batch more predictable and less prone to quality errors."
+      ],
+      [
+        "Track Meaningful Capacity Data",
+        "You do not need an enterprise system to understand your throughput. Use a simple tally system to record actual runtime versus idle time throughout the shift. This reveals the true 'hidden' capacity of your shop, such as time lost due to missing components or inefficient machine setups. Once you see the pattern of where time is actually lost, you can reorganize your workspace to eliminate those specific gaps, allowing you to produce more without adding expensive new hardware."
+      ]
+    ],
+    "keyTakeaways": [
+      "Incorporate daily maintenance tasks into operator workflows to increase equipment reliability.",
+      "Use dedicated tool kits to reduce changeover times and minimize errors between production runs."
+    ],
+    "slug": "ai-industry-2026-12-02-2",
+    "readTime": "2 min read",
+    "aiGenerated": true,
+    "imageCredit": {
+      "title": "Geely assembly line in Beilun, Ningbo",
+      "creator": "Siyuwj",
+      "url": "https://commons.wikimedia.org/w/index.php?curid=18168648",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
     "date": "2026-12-01",
     "category": "Industry Trends",
     "image": "daily-insights/ai-industry-2026-12-01-1",
