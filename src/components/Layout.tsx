@@ -75,6 +75,7 @@ export function Layout() {
   const initialLocation = useRef(location);
   const scrollStorageKey = `linkq:scroll:${location.pathname}${location.search}${location.hash}`;
 
+  const isContactPage = location.pathname.replace(/\/+$/, '') === '/contact';
   const selectedService = services.find((service) => location.pathname === servicePath(service));
   const consultationUrl = selectedService
     ? `/contact?service=${encodeURIComponent(selectedService.name)}`
@@ -219,7 +220,7 @@ export function Layout() {
         Skip to content
       </a>
       <header
-        className={`site-header${location.pathname === '/' ? ' is-home' : ''}${compactHeader ? ' is-scrolled' : ''}`}
+        className={`site-header${location.pathname === '/' ? ' is-home' : ''}${compactHeader ? ' is-scrolled' : ''}${isContactPage ? ' is-contact' : ''}`}
       >
         <div className="header-inner container">
           <Logo adaptive />
@@ -457,9 +458,11 @@ export function Layout() {
                 ))}
               </div>
             </LayoutGroup>
-            <Link to={consultationUrl} className="button nav-cta" onClick={closeAllMenus}>
-              Book a consultation
-            </Link>
+            {!isContactPage && (
+              <Link to={consultationUrl} className="button nav-cta" onClick={closeAllMenus}>
+                Book a consultation
+              </Link>
+            )}
           </nav>
         </div>
         <ScrollProgress />

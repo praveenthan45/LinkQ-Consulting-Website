@@ -695,6 +695,31 @@ describe('Website routes and key interactions', () => {
       'IT strategy and roadmap development',
     );
   });
+  it('hides the navbar Book a consultation button after landing on /contact and restores it on other pages', async () => {
+    const user = userEvent.setup();
+    open('/');
+    const navigation = screen.getByRole('navigation', { name: 'Main navigation' });
+    const headerCta = within(navigation).getByRole('link', { name: 'Book a consultation' });
+    expect(headerCta).toBeInTheDocument();
+
+    await user.click(headerCta);
+    expect(
+      await screen.findByRole('heading', { level: 2, name: "Let's talk about your business goals." }),
+    ).toBeInTheDocument();
+    expect(
+      within(screen.getByRole('navigation', { name: 'Main navigation' })).queryByRole('link', {
+        name: 'Book a consultation',
+      }),
+    ).not.toBeInTheDocument();
+
+    await user.click(within(screen.getByRole('navigation', { name: 'Main navigation' })).getByRole('link', { name: 'About us' }));
+    expect(
+      await within(screen.getByRole('navigation', { name: 'Main navigation' })).findByRole('link', {
+        name: 'Book a consultation',
+      }),
+    ).toBeInTheDocument();
+  });
+
   it('renders a designed missing-page state', () => {
     open('/missing');
     expect(

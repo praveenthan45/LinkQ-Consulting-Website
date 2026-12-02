@@ -486,6 +486,12 @@ main:focus {
   box-shadow: 0 12px 32px rgb(var(--shadow-ink) / 0.1);
   pointer-events: auto;
 }
+@media (min-width: 1024px) {
+  .site-header.is-scrolled.is-contact .header-inner {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: 5px 19px;
+  }
+}
 .site-header.is-scrolled .header-inner .logo {
   --brand-wordmark-width: 140px;
 }
