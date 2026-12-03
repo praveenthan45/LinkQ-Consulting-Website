@@ -2754,12 +2754,12 @@ main:focus {
   animation: partner-logo-scroll 40s linear infinite;
 }
 
-.partners-viewport:focus .partners-track {
+.partners-viewport:has(.partner-logo-link:focus-visible) .partners-track {
   animation-play-state: paused;
 }
 
 @media (hover: hover) {
-  .partners-track:has(.partners-logos img:hover) {
+  .partners-track:has(.partner-logo-link:hover) {
     animation-play-state: paused;
   }
 }
@@ -2777,6 +2777,32 @@ main:focus {
   width: max(clamp(9rem, 18cqi, 14rem), 100cqi / 7);
   padding: 0.5rem clamp(0.75rem, 2vw, 1.5rem);
   place-items: center;
+}
+
+.partner-logo-link {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 11.25rem;
+  min-height: 44px;
+  padding: 6px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.partner-logo-link:hover {
+  opacity: 0.82;
+  transform: translateY(-1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .partner-logo-link {
+    transition: none;
+  }
+  .partner-logo-link:hover {
+    transform: none;
+  }
 }
 
 .partners-logos img {

@@ -15,13 +15,13 @@ const homeIndustryPhotos = [
 ];
 
 const partners = [
-  { logo: 'audioflow', name: 'AudioFlow' },
-  { logo: 'pluga11y', name: 'Pluga11y' },
-  { logo: 'wind-of-change', name: 'WOC — Wind of Change' },
-  { logo: 'gentize', name: 'Gentize Innovations' },
-  { logo: 'trueaccessibility', name: 'Trueaccessibility' },
-  { logo: 'nayacura', name: 'nayacura' },
-  { logo: 'elevate', name: 'Elevate' },
+  { logo: 'audioflow', name: 'AudioFlow', url: 'https://audioflow360.com/#home' },
+  { logo: 'pluga11y', name: 'Pluga11y', url: 'https://pluga11y.com/' },
+  { logo: 'wind-of-change', name: 'WOC — Wind of Change', url: 'https://thewoc.org/' },
+  { logo: 'gentize', name: 'Gentize Innovations', url: 'https://www.gentizeinnovations.com/' },
+  { logo: 'trueaccessibility', name: 'Trueaccessibility', url: 'https://www.trueaccessibility.co/' },
+  { logo: 'nayacura', name: 'nayacura', url: 'https://nayacura.com/' },
+  { logo: 'elevate', name: 'Elevate', url: 'https://elevate.courses/' },
 ];
 
 function Partners() {
@@ -29,21 +29,36 @@ function Partners() {
     <section className="section partners-section" aria-labelledby="partners-heading">
       <div className="container">
         <h2 id="partners-heading" className="partners-heading">Our partners</h2>
-        <div className="partners-viewport" tabIndex={0} role="group" aria-label="Partner logos">
+        <div className="partners-viewport" role="group" aria-label="Partner logos">
           <div className="partners-track">
             {[false, true].map((duplicate) => (
               <ul className="partners-logos" key={String(duplicate)} aria-hidden={duplicate || undefined}>
-                {partners.map(({ logo, name }) => (
+                {partners.map(({ logo, name, url }) => (
                   <li key={logo}>
-                    <img
-                      src={`/images/partners/${logo}.webp`}
-                      alt={duplicate ? '' : name}
-                      className={logo === 'pluga11y' ? 'partner-logo-pluga11y' : undefined}
-                      width="180"
-                      height="60"
-                      loading="lazy"
-                      decoding="async"
-                    />
+                    <a
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="partner-logo-link"
+                      aria-label={duplicate ? undefined : `${name} (opens in a new tab)`}
+                      tabIndex={duplicate ? -1 : undefined}
+                      onClick={(event) => {
+                        if (event.detail > 0) event.currentTarget.blur();
+                      }}
+                      onAuxClick={(event) => {
+                        event.currentTarget.blur();
+                      }}
+                    >
+                      <img
+                        src={`/images/partners/${logo}.webp`}
+                        alt={duplicate ? '' : name}
+                        className={logo === 'pluga11y' ? 'partner-logo-pluga11y' : undefined}
+                        width="180"
+                        height="60"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </a>
                   </li>
                 ))}
               </ul>

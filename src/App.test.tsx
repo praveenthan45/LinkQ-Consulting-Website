@@ -720,6 +720,42 @@ describe('Website routes and key interactions', () => {
     ).toBeInTheDocument();
   });
 
+  it('renders clickable Home partner logos opening each partner website in a new tab', () => {
+    open('/');
+    const partnerGroup = screen.getByRole('group', { name: 'Partner logos' });
+    const expectedPartners = [
+      ['Trueaccessibility', 'https://www.trueaccessibility.co/'],
+      ['nayacura', 'https://nayacura.com/'],
+      ['Elevate', 'https://elevate.courses/'],
+      ['WOC — Wind of Change', 'https://thewoc.org/'],
+      ['Pluga11y', 'https://pluga11y.com/'],
+      ['AudioFlow', 'https://audioflow360.com/#home'],
+      ['Gentize Innovations', 'https://www.gentizeinnovations.com/'],
+    ] as const;
+
+    for (const [name, url] of expectedPartners) {
+      const link = within(partnerGroup).getByRole('link', { name: `${name} (opens in a new tab)` });
+      expect(link).toHaveAttribute('href', url);
+      expect(link).toHaveAttribute('target', '_blank');
+      expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    }
+
+    const sampleLink = within(partnerGroup).getByRole('link', {
+      name: 'AudioFlow (opens in a new tab)',
+    });
+    sampleLink.focus();
+    fireEvent.click(sampleLink, { detail: 1 });
+    expect(sampleLink).not.toHaveFocus();
+
+    const clonedLinks = partnerGroup.querySelectorAll('ul[aria-hidden="true"] a');
+    expect(clonedLinks).toHaveLength(7);
+    clonedLinks.forEach((link) => {
+      expect(link).toHaveAttribute('tabIndex', '-1');
+      expect(link).toHaveAttribute('target', '_blank');
+      expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    });
+  });
+
   it('renders a designed missing-page state', () => {
     open('/missing');
     expect(
