@@ -1,5 +1,83 @@
 [
   {
+    "date": "2026-12-03",
+    "category": "Industry Trends",
+    "image": "daily-insights/ai-industry-2026-12-03-1",
+    "imageAlt": "File:MC-21 on the assembly line at Irkut.jpg",
+    "relatedServices": [
+      "manufacturing-consulting"
+    ],
+    "relatedArticles": [],
+    "title": "Refining Small-Batch Production Through Component Modularization",
+    "summary": "Learn how to simplify assembly by organizing your manufacturing process around interchangeable, modular components rather than rigid, custom workflows.",
+    "sections": [
+      [
+        "Designing for Modularity",
+        "Start by identifying the core structural elements shared across your product line. Instead of building unique frames for every order, develop a universal base frame that accepts different attachments. This shift reduces the amount of specialized tooling you need on the shop floor. When your components are standardized, your team spends less time resetting machinery and more time completing final assemblies. This modular approach allows you to react faster to specific customer requests without redesigning your entire production cycle."
+      ],
+      [
+        "Simplifying Assembly Stations",
+        "Organize your workstations based on component groupings rather than product types. For example, create a specific area dedicated solely to sub-assembling electronic controllers that go into multiple finished devices. By concentrating similar assembly tasks in one location, you minimize physical movement for your staff and reduce the potential for errors. This focus creates a steady, predictable rhythm in your workshop, allowing you to train staff more effectively on specific skills that apply to a wide range of your inventory."
+      ],
+      [
+        "Executing Incremental Refinements",
+        "Track which specific sub-assemblies consistently cause delays during your busiest periods. If a particular component takes twice as long to install as expected, focus your immediate improvement efforts on that single item. You might introduce a simple jig or a custom fixture to hold that piece securely, making the process faster and more ergonomic for the operator. Small, targeted improvements to high-frequency tasks yield better results for your overall output than trying to overhaul your entire production line at once."
+      ]
+    ],
+    "keyTakeaways": [
+      "Standardize core components to reduce tooling changes.",
+      "Group tasks by sub-assembly rather than by finished product."
+    ],
+    "slug": "ai-industry-2026-12-03-1",
+    "readTime": "2 min read",
+    "aiGenerated": true,
+    "imageCredit": {
+      "title": "File:MC-21 on the assembly line at Irkut.jpg",
+      "creator": "Vadim Grishankin",
+      "url": "https://commons.wikimedia.org/w/index.php?curid=46662758",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  {
+    "date": "2026-12-03",
+    "category": "Operations & Supply Chain",
+    "image": "daily-insights/ai-industry-2026-12-03-2",
+    "imageAlt": "Santo Tomas de Castilla - container port",
+    "relatedServices": [
+      "supply-chain-operations"
+    ],
+    "relatedArticles": [],
+    "title": "Creating Feedback Loops with Local Vendors",
+    "summary": "Develop more reliable procurement by establishing structured, two-way communication channels with your local material suppliers.",
+    "sections": [
+      [
+        "Establishing Regular Sync Points",
+        "Move beyond emailing only when you need to place a new order. Schedule a brief, recurring meeting with your key local contacts every month. Use this time to share your upcoming sales forecasts or projected shifts in your production schedule. When vendors know what your business plans to do three months from now, they can manage their own stock levels more effectively. This transparency turns a standard transaction into a partnership where your supplier is invested in your continued success."
+      ],
+      [
+        "Standardizing Information Exchanges",
+        "Eliminate guesswork by creating a simple, shared format for order updates and shipment tracking. Agree on a consistent way to receive status notifications, such as a basic spreadsheet or a dedicated email thread for each project. By keeping this information in one predictable place, your team stops spending hours digging through disjointed messages. A clear, shared record of what is ordered, when it ships, and if there are delays allows you to make informed decisions about your own production timeline."
+      ],
+      [
+        "Collaborating on Material Availability",
+        "Work with your suppliers to identify which materials are historically difficult to procure. If a specific raw material often suffers from lead-time volatility, ask your supplier for early warnings regarding market conditions. Explore whether you can safely maintain a larger safety stock of just those critical, high-risk items. By identifying these bottleneck materials together, you create a defensive strategy that keeps your operations moving even when the broader market experiences unexpected hiccups or logistical hurdles."
+      ]
+    ],
+    "keyTakeaways": [
+      "Share long-term production forecasts with vendors to improve material readiness.",
+      "Use shared formats to track orders and eliminate communication gaps."
+    ],
+    "slug": "ai-industry-2026-12-03-2",
+    "readTime": "2 min read",
+    "aiGenerated": true,
+    "imageCredit": {
+      "title": "Santo Tomas de Castilla - container port",
+      "creator": "roger4336 (Roger Wollstadt)",
+      "url": "https://commons.wikimedia.org/w/index.php?curid=12863725",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+    }
+  },
+  {
     "date": "2026-12-02",
     "category": "Industry Trends",
     "image": "daily-insights/ai-industry-2026-12-02-1",
