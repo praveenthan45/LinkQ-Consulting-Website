@@ -6,6 +6,7 @@ import { insights, type InsightArticleData } from '../src/content/insights.js';
 import { collectPhoto } from './insight-sources.js';
 import { createInsightCover, insightImageFingerprint } from './insight-images.js';
 import { generateInsightFallback } from './generate-insight-fallback.js';
+import { expandSourceNotice } from './source-insight.js';
 
 const archive = new URL('../src/content/dailyInsights.json', import.meta.url);
 const date = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
@@ -85,23 +86,27 @@ async function publish() {
     ...(article.sources?.map((source) => source.url) ?? []),
   ]));
   const posts: { article: InsightArticleData; topic: Topic }[] = [];
+  let sourceAttempts = 0;
 
   for (const { topic, item } of candidates) {
     const slug = `source-fr-${item.document_number.toLowerCase()}`;
     if (seenSlugs.has(slug) || seenUrls.has(item.html_url)) continue;
+    if (sourceAttempts >= 6) break;
+    sourceAttempts++;
     seenSlugs.add(slug);
     seenUrls.add(item.html_url);
-    const words = item.abstract?.split(/\s+/) ?? [];
-    const excerpt = words.slice(0, 20).join(' ');
+    let content;
+    try {
+      content = await expandSourceNotice(item.document_number, topic.term);
+    } catch (error) {
+      console.warn(`Skipping incomplete source ${item.document_number}: ${error instanceof Error ? error.message : String(error)}`);
+      continue;
+    }
     const article: InsightArticleData = {
       ...baseArticle(topic),
       slug,
       title: item.title,
-      summary: `A U.S. Federal Register update related to ${topic.term}. Follow the original notice for details.`,
-      readTime: '1 min briefing',
-      sections: excerpt ? [['From the original notice', `“${excerpt}${words.length > 20 ? '…' : ''}”`]] : [],
-      keyTakeaways: [],
-      source: { publisher: 'U.S. Federal Register', url: item.html_url, date: item.publication_date },
+      ...content,
     };
 
     posts.push({ article, topic });

@@ -3,10 +3,16 @@ import { readFile, access } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { insights } from '../src/content/insights.js';
+import { needsSourceExpansion } from './source-insight.js';
 
 const { staticRoutes } = await import(pathToFileURL(path.resolve('.ssr/entry-server.js')).href);
 const titles = new Set<string>();
 const thumbnailOwners = new Map<string, string>();
+for (const article of insights) {
+  if (needsSourceExpansion(article)) {
+    throw new Error(`Source Insight ${article.slug} is incomplete; run npm run insights:expand before publishing.`);
+  }
+}
 for (const { slug, image } of insights) {
   const thumbnail = await readFile(path.join('dist', 'images', `${image}-small.webp`));
   const fingerprint = createHash('sha256').update(thumbnail).digest('hex');
