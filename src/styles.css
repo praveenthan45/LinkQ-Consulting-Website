@@ -2811,12 +2811,6 @@ main:focus {
   max-width: 11.25rem;
   height: clamp(2.5rem, 5vw, 3.75rem);
   object-fit: contain;
-  filter: brightness(0);
-}
-
-.partners-logos .partner-logo-pluga11y {
-  /* Keep the white accessibility figure while turning the brand colors black. */
-  filter: grayscale(1) brightness(0.55) contrast(20);
 }
 
 @keyframes partner-logo-scroll {

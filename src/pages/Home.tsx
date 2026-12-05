@@ -50,9 +50,8 @@ function Partners() {
                       }}
                     >
                       <img
-                        src={`/images/partners/${logo}.webp`}
+                        src={`/images/partners/${logo === 'wind-of-change' ? 'wind-of-change-color' : logo}.webp`}
                         alt={duplicate ? '' : name}
-                        className={logo === 'pluga11y' ? 'partner-logo-pluga11y' : undefined}
                         width="180"
                         height="60"
                         loading="lazy"
