@@ -2,8 +2,11 @@ name: Daily Industry Insights
 
 on:
   schedule:
+    # Secondary repository archive sync in IST; the server also auto-publishes directly.
+    - cron: '37 18 * * *'
+    - cron: '43 0 * * *'
     - cron: '17 3 * * *'
-    # Retry at 11:23 IST if the first run hasn't published a batch.
+    # Retry at 11:23 IST if an earlier run hasn't published a batch.
     - cron: '53 5 * * *'
   workflow_dispatch:
 

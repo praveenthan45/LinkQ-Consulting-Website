@@ -10,7 +10,7 @@ import { services, servicePath } from '../content/services';
 import { serviceStories } from '../content/serviceStories';
 import { serviceCollaboration } from '../content/serviceCollaboration';
 import { industries } from '../content/industries';
-import { insights } from '../content/insights';
+import { useInsights } from '../content/insights';
 import {
   Breadcrumb,
   PageBanner,
@@ -96,6 +96,7 @@ const serviceToInsights: Record<string, string[]> = {
 
 export function ServiceDetailPage() {
   const { slug } = useParams();
+  const { items: allInsights } = useInsights();
   const s = services.find((item) => item.slug === slug);
   if (!s || !serviceStories[s.slug]) return <NotFound />;
 
@@ -110,7 +111,7 @@ export function ServiceDetailPage() {
 
   // Find related insights for this service
   const relevantInsightSlugs = serviceToInsights[s.slug] || [];
-  const relevantInsights = insights.filter((a) => relevantInsightSlugs.includes(a.slug));
+  const relevantInsights = allInsights.filter((a) => relevantInsightSlugs.includes(a.slug));
 
   return (
     <div className="service-detail compact-service" key={s.slug}>

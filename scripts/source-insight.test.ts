@@ -71,6 +71,25 @@ describe('Detailed source Insights', () => {
     expect(fetcher).toHaveBeenCalledTimes(1);
   });
 
+  it('extracts substantive sections when Federal Register places body paragraphs directly inside .preamble without .supplemental-info', () => {
+    const preambleDoc = `
+      <div class="preamble">
+        <div id="agency"><p>Securities and Exchange Commission.</p></div>
+        <div id="dates"><p>Comments are requested by February 1, 2027.</p></div>
+        <h2>Overview</h2>
+        <p id="p-1">This proposed rule change sets voluntary listing criteria for operating companies that build, train, or rely upon enterprise artificial intelligence systems in regulated commercial workflows. Companies selecting the voluntary segment would document board-level governance controls, system testing records, model lifecycle accountability, and incident disclosure routines so investors and commercial partners can evaluate operational maturity consistently.</p>
+        <h2>Statement of Purpose</h2>
+        <p id="p-2">The exchange notes that rapid adoption of automated decision tools across financial, industrial, and enterprise software issuers has created demand for standardized readiness benchmarks. By establishing explicit documentation principles rather than rigid architecture mandates, the framework aims to clarify ownership, vendor due diligence, data provenance checks, and audit traceability across growing technology issuers seeking institutional collaboration and capital.</p>
+      </div>
+    `;
+    const content = buildSourceContent(notice, preambleDoc, 'artificial intelligence');
+    const body = content.sections.map(([, text]) => text).join(' ');
+    expect(articleWordCount(content)).toBeGreaterThanOrEqual(300);
+    expect(content.sections.length).toBeGreaterThanOrEqual(5);
+    expect(body).toContain('voluntary listing criteria');
+    expect(body).toContain('standardized readiness benchmarks');
+  });
+
   it('expands old source placeholders without marking existing AI articles for replacement', () => {
     const article: InsightArticleData = {
       slug: 'source-fr-2026-12345', date: '2026-12-05', title: notice.title,

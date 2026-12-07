@@ -41,3 +41,17 @@ model EventFeedSnapshot {
 
   @@map("event_feed_snapshots")
 }
+
+model PublishedInsight {
+  slug        String   @id @db.VarChar(200)
+  publishedAt String   @map("published_at") @db.VarChar(10)
+  article     Json
+  coverLarge  Bytes?   @map("cover_large")
+  coverSmall  Bytes?   @map("cover_small")
+  sourceUrl   String?  @map("source_url") @db.VarChar(500)
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@index([publishedAt])
+  @@map("published_insights")
+}

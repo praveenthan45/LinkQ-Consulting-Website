@@ -10,6 +10,11 @@ import { db } from './db.js';
 import { emailConfigured, sendNotification } from './mail.js';
 import { getEventListing } from './events.js';
 import { getOrganizerArtwork } from './event-artwork.js';
+import {
+  getDynamicInsightImage,
+  getDynamicInsights,
+  hasDynamicInsight,
+} from './insights.js';
 export function createApp({
   rateLimitMax = 5,
   notifier = sendNotification,
@@ -80,6 +85,27 @@ export function createApp({
     const image = await getOrganizerArtwork(event.artwork.url);
     if (!image) return res.sendStatus(502);
     return res.type('webp').set('Cache-Control', 'public, max-age=3600').send(image);
+  });
+  app.get('/api/insights', async (_req, res) => {
+    try {
+      const listing = await getDynamicInsights();
+      res.set('Cache-Control', 'public, max-age=120');
+      return res.json(listing);
+    } catch {
+      console.warn('insight_listing_unavailable');
+    }
+    return res.status(503).json({ message: 'Insights feed is temporarily unavailable.' });
+  });
+  app.get('/api/insights/:slug/image', async (req, res) => {
+    if (!/^[a-z0-9-]{1,200}$/.test(req.params.slug)) return res.sendStatus(404);
+    const size = req.query.size === 'small' ? 'small' : 'large';
+    try {
+      const image = await getDynamicInsightImage(req.params.slug, size);
+      if (!image) return res.sendStatus(404);
+      return res.type('webp').set('Cache-Control', 'public, max-age=86400').send(image);
+    } catch {
+      return res.sendStatus(503);
+    }
   });
   const salt = randomBytes(32);
   const limiter = rateLimit({
@@ -198,6 +224,21 @@ export function createApp({
       const listing = await getEventListing().catch(() => undefined);
       const status = !listing ? 503 : listing.events.some((event) => event.slug === slug) ? 200 : 404;
       res.status(status).sendFile(path.join(dist, 'events', '_detail.html'));
+    });
+    app.get(/^\/insights\/[a-z0-9-]+\/?$/, async (req, res) => {
+      const slug = req.path.split('/')[2];
+      const staticPage = path.resolve(dist, 'insights', slug, 'index.html');
+      if (staticPage.startsWith(dist + path.sep) && existsSync(staticPage)) {
+        return res.sendFile(staticPage);
+      }
+      const exists = await hasDynamicInsight(slug).catch(() => undefined);
+      if (exists === undefined) {
+        return res.status(503).sendFile(path.join(dist, 'insights', '_detail.html'));
+      }
+      if (exists) {
+        return res.status(200).sendFile(path.join(dist, 'insights', '_detail.html'));
+      }
+      return res.status(404).sendFile(path.join(dist, '404.html'));
     });
     app.get('/{*path}', (req, res) => {
       const clean = path.normalize(req.path).replace(/^([/\\])+/, '');

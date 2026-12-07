@@ -13,6 +13,7 @@ const article = z.object({
   slug,
   date: z.iso.date(),
   title: z.string(),
+  shortTitle: z.string().optional(),
   category: z.enum([
     'Industry Trends',
     'Technology & AI',

@@ -1,13 +1,14 @@
 import { Link } from 'react-router-dom';
 import { Compass, ShieldCheck, Zap } from 'lucide-react';
 import { industries } from '../content/industries';
-import { insights } from '../content/insights';
+import { useInsights } from '../content/insights';
 import { Breadcrumb, PageHero, SectionTitle, Photo, InsightCard } from '../components/Common';
 import { CTA } from '../components/Layout';
 import { OurExperts } from '../components/OurExperts';
 
 export function Industries() {
-  const featuredArticles = insights.slice(0, 3);
+  const { items: allInsights } = useInsights();
+  const featuredArticles = allInsights.slice(0, 3);
 
   return (
     <>

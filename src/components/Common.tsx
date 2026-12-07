@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Search, ChartNoAxesCombined, ListChecks, Handshake, Check } from 'lucide-react';
 import { services, servicePath, type Service } from '../content/services';
-import { insights } from '../content/insights';
+import { getInsightCardTitle, insights } from '../content/insights';
 export function SectionTitle({
   eyebrow,
   title,
@@ -41,11 +41,19 @@ export function Photo({
   className?: string;
   eager?: boolean;
 }) {
+  const isApiImage = name.startsWith('api:');
+  const encodedSlug = isApiImage ? encodeURIComponent(name.slice(4)) : '';
+  const smallSrc = isApiImage
+    ? `/api/insights/${encodedSlug}/image?size=small`
+    : `/images/${name}-small.webp`;
+  const largeSrc = isApiImage
+    ? `/api/insights/${encodedSlug}/image`
+    : `/images/${name}.webp`;
   return (
     <picture className={className}>
-      <source media="(max-width: 767px)" srcSet={`/images/${name}-small.webp`} />
+      <source media="(max-width: 767px)" srcSet={smallSrc} />
       <img
-        src={`/images/${name}.webp`}
+        src={largeSrc}
         alt={alt}
         width="1200"
         height="800"
@@ -228,8 +236,7 @@ export function InsightCard({ article: a }: { article: (typeof insights)[number]
         </time>
         <span>{a.readTime}</span>
       </div>
-      <h3>{a.title}</h3>
-      <p>{a.summary}</p>
+      <h3>{getInsightCardTitle(a)}</h3>
       <span className="card-link">
         Read perspective
         <span className="link-line" />

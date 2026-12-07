@@ -7,7 +7,7 @@ import {
 import { getIndustry } from '../content/industries';
 import { services, servicePath } from '../content/services';
 import { industryConsulting } from '../content/industryConsulting';
-import { insights } from '../content/insights';
+import { useInsights } from '../content/insights';
 import { Breadcrumb, PageBanner, SectionTitle, Photo, InsightCard } from '../components/Common';
 import { CTA } from '../components/Layout';
 import { OurExperts } from '../components/OurExperts';
@@ -15,6 +15,7 @@ import { NotFound } from './Pages';
 
 export function IndustryDetailPage() {
   const { slug } = useParams();
+  const { items: allInsights } = useInsights();
   const ind = getIndustry(slug || '');
 
   if (!ind) {
@@ -27,7 +28,7 @@ export function IndustryDetailPage() {
       !(ind.slug === 'information-technology' && service.slug === 'data-analytics-ai'),
   );
   // Find relevant mapped insights
-  const mappedInsights = insights.filter((a) => ind.relevantInsights.includes(a.slug));
+  const mappedInsights = allInsights.filter((a) => ind.relevantInsights.includes(a.slug));
 
   const consultationUrl = `/contact?industry=${encodeURIComponent(ind.name)}`;
   const isBusinessStrategy = ind.slug === 'business-strategy';

@@ -15,12 +15,19 @@ for (const route of [...server.staticRoutes, '/404']) {
     await writeFile(path.join(target, 'index.html'), html);
   }
 }
-// Organizer events change between releases. Their detail routes share a hydration shell.
+// Organizer events and database-published Insights share detail hydration shells.
 await writeFile(
   'dist/events/_detail.html',
   template
     .replace('<!--app-head-->', server.renderHead('/events/event'))
     .replace('<!--app-html-->', server.render('/events/event')),
+);
+await mkdir('dist/insights', { recursive: true });
+await writeFile(
+  'dist/insights/_detail.html',
+  template
+    .replace('<!--app-head-->', server.renderHead('/insights/insight'))
+    .replace('<!--app-html-->', server.render('/insights/insight')),
 );
 const base = server.siteUrl;
 await writeFile(

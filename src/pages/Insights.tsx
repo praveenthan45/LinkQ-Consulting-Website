@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Search } from 'lucide-react';
-import { insights } from '../content/insights';
+import { getInsightCardTitle, useInsights } from '../content/insights';
 import { Breadcrumb, PageHero, SectionTitle, Photo, InsightCard } from '../components/Common';
 import { CTA } from '../components/Layout';
 
@@ -16,25 +16,26 @@ const categories = [
 ] as const;
 
 export function Insights() {
+  const { items: allInsights } = useInsights();
   const [selectedCategory, setSelectedCategory] = useState<string>('All Perspectives');
   const [searchQuery, setSearchQuery] = useState('');
 
-  // Filter articles based on category and search
-  const filteredArticles = insights.filter((a) => {
+  // Featured article is the latest/lead article
+  const featuredArticle = allInsights[0];
+  const isDefaultOverview = selectedCategory === 'All Perspectives' && !searchQuery.trim();
+
+  // Filter articles based on category and search without repeating the featured article in the default overview
+  const filteredArticles = allInsights.filter((a) => {
+    if (isDefaultOverview && a.slug === featuredArticle.slug) return false;
     const matchesCategory =
       selectedCategory === 'All Perspectives' ||
       a.category === selectedCategory ||
       (selectedCategory === 'Insights' && true); // fallback for generic queries
-    const matchesSearch =
-      `${a.title} ${a.summary} ${a.category}`.toLowerCase().includes(searchQuery.toLowerCase());
+    const matchesSearch = `${a.title} ${getInsightCardTitle(a)} ${a.summary} ${a.category}`
+      .toLowerCase()
+      .includes(searchQuery.toLowerCase());
     return matchesCategory && matchesSearch;
   });
-
-  // Featured article is the first research/lead article
-  const featuredArticle = insights[0];
-
-  // Popular/recommended articles
-  const recommendedArticles = insights.slice(1, 4);
 
   return (
     <>
@@ -54,26 +55,13 @@ export function Insights() {
       />
 
       {/* Featured Article Hero Highlight */}
-      <section className="section container" style={{ paddingBottom: 40 }}>
+      <section className="container featured-perspective-section">
         <SectionTitle
           eyebrow="FEATURED PERSPECTIVE"
           title="Lead research & current thinking."
         />
-        <div
-          style={{
-            marginTop: 30,
-            display: 'grid',
-            gridTemplateColumns: '1.1fr 1fr',
-            gap: 48,
-            alignItems: 'center',
-            background: 'white',
-            border: '1px solid var(--line)',
-            padding: 32,
-            borderRadius: 4,
-          }}
-          className="featured-highlight-card"
-        >
-          <div>
+        <div className="featured-highlight-card">
+          <div className="featured-highlight-media">
             <Photo name={featuredArticle.image} alt={featuredArticle.imageAlt} />
           </div>
           <div>
@@ -93,14 +81,11 @@ export function Insights() {
             >
               {featuredArticle.category}
             </span>
-            <h2 style={{ fontSize: '1.65rem', lineHeight: 1.25, marginBottom: 16 }}>
+            <h2 style={{ fontSize: '1.5rem', lineHeight: 1.3, marginBottom: 24 }}>
               <Link to={`/insights/${featuredArticle.slug}`} style={{ color: 'inherit' }}>
-                {featuredArticle.title}
+                {getInsightCardTitle(featuredArticle)}
               </Link>
             </h2>
-            <p style={{ color: 'var(--muted)', fontSize: '0.98rem', lineHeight: 1.6, marginBottom: 24 }}>
-              {featuredArticle.summary}
-            </p>
             <div
               style={{
                 display: 'flex',
@@ -199,26 +184,6 @@ export function Insights() {
           )}
         </div>
       </section>
-
-      {/* Popular / Recommended Articles */}
-      {selectedCategory === 'All Perspectives' && !searchQuery && (
-        <section className="section soft-section">
-          <div className="container">
-            <SectionTitle
-              eyebrow="POPULAR READING"
-              title="Recommended executive analyses."
-            >
-              Articles most frequently read by operations, technology, and supply chain leaders.
-            </SectionTitle>
-
-            <div className="insights-grid" style={{ marginTop: 35 }}>
-              {recommendedArticles.map((article) => (
-                <InsightCard key={article.slug} article={article} />
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
 
       <CTA />
     </>

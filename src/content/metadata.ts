@@ -73,17 +73,22 @@ export function getPageMeta(path: string) {
       ? [ind.name, ind.description]
       : a
         ? [a.title, a.summary]
-        : titles[path] || (path.startsWith('/events/') ? titles['/events'] : [
-            'Page not found',
-            'Find your way to LinkqGlobal consulting services, insights, and contact information.',
-          ]);
+        : titles[path] ||
+          (path.startsWith('/events/')
+            ? titles['/events']
+            : path.startsWith('/insights/')
+              ? titles['/insights']
+              : [
+                  'Page not found',
+                  'Find your way to LinkqGlobal consulting services, insights, and contact information.',
+                ]);
 
   const canonical = siteUrl && staticRoutes.includes(path) ? `${siteUrl}${path}` : '';
 
   return {
     title: path === '/' ? `${brandName} | ${entry[0]}` : `${entry[0]} | ${brandName}`,
     description: entry[1],
-    image: `${siteUrl}/images/${s?.coverImage || ind?.heroImage || ind?.image || a?.image || (path === '/collaboration' ? 'collab-hero' : path.startsWith('/events') ? 'events-forum' : 'hero')}.webp`,
+    image: `${siteUrl}/images/${s?.coverImage || ind?.heroImage || ind?.image || a?.image || (path === '/collaboration' ? 'collab-hero' : path.startsWith('/events') ? 'events-forum' : path.startsWith('/insights') ? 'insight-manufacturing' : 'hero')}.webp`,
     canonical,
     noindex: !canonical,
     service: s,

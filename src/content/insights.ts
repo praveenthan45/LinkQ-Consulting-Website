@@ -1,29 +1,11 @@
+import { useEffect, useState } from 'react';
+import {
+  insightListingSchema,
+  type InsightArticleData,
+} from '../../shared/insights';
 import dailyInsights from './dailyInsights.json';
 
-export interface InsightArticleData {
-  slug: string;
-  title: string;
-  category:
-    | 'Industry Trends'
-    | 'Technology & AI'
-    | 'Business Strategy'
-    | 'Operations & Supply Chain'
-    | 'Case Studies'
-    | 'Research & Reports';
-  image: string;
-  imageAlt: string;
-  summary: string;
-  readTime: string;
-  date: string;
-  sections: [string, string][];
-  keyTakeaways: string[];
-  relatedServices: string[];
-  relatedArticles: string[];
-  source?: { publisher: string; url: string; date: string };
-  sources?: { publisher: string; title: string; url: string; date?: string }[];
-  imageCredit?: { title: string; creator: string; url: string; licenseUrl: string };
-  aiGenerated?: boolean;
-}
+export type { InsightArticleData };
 
 const rawInsights: InsightArticleData[] = [
   // 1. Industry Trends
@@ -595,9 +577,104 @@ function restoreInsight({ category, sections, ...article }: StoredInsight): Insi
   };
 }
 
-export const insights: InsightArticleData[] = [
+const MAX_CARD_TITLE_LENGTH = 82;
+
+function truncateWords(text: string, maxLength: number): string {
+  const cleanText = text.trim();
+  if (cleanText.length <= maxLength) return cleanText;
+  const slice = cleanText.slice(0, Math.max(20, maxLength - 1));
+  const lastSpace = slice.lastIndexOf(' ');
+  const cut = lastSpace > 18 ? slice.slice(0, lastSpace) : slice;
+  return `${cut.replace(/[;,:\s-]+$/, '')}…`;
+}
+
+export function getInsightCardTitle(
+  article: Pick<InsightArticleData, 'title' | 'shortTitle'>,
+): string {
+  if (article.shortTitle?.trim()) return article.shortTitle.trim();
+  const title = article.title.trim();
+  if (title.length <= MAX_CARD_TITLE_LENGTH) return title;
+
+  const section301Match = title.match(
+    /Section 301 Investigation of Acts, Policies, and Practices of ([^;]+?) Relating to/i,
+  );
+  if (section301Match) {
+    return truncateWords(
+      `Section 301 Manufacturing Investigation: ${section301Match[1].trim()}`,
+      MAX_CARD_TITLE_LENGTH,
+    );
+  }
+
+  const cleaned = title
+    .replace(
+      /^Agency Information Collection Activities;\s*(?:Proposed eCollection eComments Requested;\s*)?(?:Reinstatement of a Previously Approved Collection;\s*|Extension of a Currently Approved Collection;\s*|Revision of a Currently Approved Collection;\s*)?/i,
+      '',
+    )
+    .replace(/^U\.S\.\s+Environmental Protection Agency \(EPA\)\s+/i, 'EPA ')
+    .replace(/;\s*(?:Correction|Extension of Comment Period)$/i, '')
+    .trim();
+
+  if (cleaned.length <= MAX_CARD_TITLE_LENGTH) return cleaned;
+
+  const parenMatch = cleaned.match(/\(([^)]{3,25})\)\s*$/);
+  if (parenMatch && parenMatch.index !== undefined) {
+    const tag = ` (${parenMatch[1].trim()})`;
+    const base = cleaned.slice(0, parenMatch.index).trim();
+    const maxBase = MAX_CARD_TITLE_LENGTH - tag.length;
+    if (maxBase >= 28) {
+      return `${truncateWords(base, maxBase)}${tag}`;
+    }
+  }
+
+  return truncateWords(cleaned, MAX_CARD_TITLE_LENGTH);
+}
+
+export function sortInsightsDescending(items: readonly InsightArticleData[]): InsightArticleData[] {
+  return [...items].sort(
+    (a, b) => Date.parse(`${b.date}T00:00:00Z`) - Date.parse(`${a.date}T00:00:00Z`),
+  );
+}
+
+export const insights: InsightArticleData[] = sortInsightsDescending([
   ...dailyInsights.map(restoreInsight),
   ...rawInsights,
-].sort(
-  (a, b) => Date.parse(`${b.date}T00:00:00Z`) - Date.parse(`${a.date}T00:00:00Z`),
-);
+]);
+
+export function mergeInsights(dynamic: readonly InsightArticleData[]): InsightArticleData[] {
+  if (!dynamic.length) return insights;
+  const bySlug = new Map<string, InsightArticleData>();
+  for (const item of insights) bySlug.set(item.slug, item);
+  for (const item of dynamic) bySlug.set(item.slug, item);
+  return sortInsightsDescending([...bySlug.values()]);
+}
+
+export function useInsights() {
+  const [items, setItems] = useState<InsightArticleData[]>(insights);
+  const [loading, setLoading] = useState(() => typeof window !== 'undefined');
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof fetch !== 'function') {
+      setLoading(false);
+      return;
+    }
+    const controller = new AbortController();
+    async function load() {
+      try {
+        const response = await fetch('/api/insights', { signal: controller.signal });
+        if (!response.ok) return;
+        const parsed = insightListingSchema.parse(await response.json());
+        if (!controller.signal.aborted) {
+          setItems(mergeInsights(parsed.insights));
+        }
+      } catch {
+        // Retain bundled static insights gracefully if API is unavailable.
+      } finally {
+        if (!controller.signal.aborted) setLoading(false);
+      }
+    }
+    void load();
+    return () => controller.abort();
+  }, []);
+
+  return { items, loading };
+}

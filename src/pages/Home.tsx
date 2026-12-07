@@ -4,7 +4,7 @@ import { Hero21 } from '../components/Hero21';
 import { SectionTitle, InsightCard, Photo } from '../components/Common';
 import { DepthImage, PerspectiveStack, Reveal } from '../components/Motion';
 import { CTA } from '../components/Layout';
-import { insights } from '../content/insights';
+import { useInsights } from '../content/insights';
 import { industries } from '../content/industries';
 import { brandName } from '../content/metadata';
 
@@ -70,6 +70,7 @@ function Partners() {
 }
 
 export function Home() {
+  const { items: allInsights } = useInsights();
   return (
     <>
       <div className="home-landing">
@@ -247,7 +248,7 @@ export function Home() {
             </SectionTitle>
           </Reveal>
           <div className="insights-grid">
-            {insights.slice(0, 3).map((article) => (
+            {allInsights.slice(0, 3).map((article) => (
               <Reveal key={article.slug}>
                 <InsightCard article={article} />
               </Reveal>

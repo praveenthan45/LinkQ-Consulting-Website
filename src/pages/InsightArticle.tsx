@@ -1,6 +1,8 @@
+import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, CheckCircle2, Share2, Tag, BookOpen, Layers } from 'lucide-react';
-import { insights } from '../content/insights';
+import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import { useInsights } from '../content/insights';
+import { brandName } from '../content/metadata';
 import { services, servicePath } from '../content/services';
 import { Breadcrumb, PageBanner, SectionTitle, InsightCard } from '../components/Common';
 import { CTA } from '../components/Layout';
@@ -8,11 +10,29 @@ import { NotFound } from './Pages';
 
 export function InsightArticle() {
   const { slug } = useParams();
-  const a = insights.find((x) => x.slug === slug);
-  if (!a) return <NotFound />;
+  const { items, loading } = useInsights();
+  const a = items.find((x) => x.slug === slug);
+
+  useEffect(() => {
+    if (a) {
+      document.title = `${a.title} | ${brandName}`;
+    }
+  }, [a]);
+
+  if (!a) {
+    if (loading || (typeof window === 'undefined' && slug === 'insight')) {
+      return (
+        <section className="section container" role="status">
+          <h1>Insights perspective</h1>
+          <p>Loading perspective…</p>
+        </section>
+      );
+    }
+    return <NotFound />;
+  }
 
   // Find related articles
-  const relatedArticles = insights.filter((item) =>
+  const relatedArticles = items.filter((item) =>
     a.relatedArticles?.includes(item.slug) || (item.category === a.category && item.slug !== a.slug),
   ).slice(0, 2);
 

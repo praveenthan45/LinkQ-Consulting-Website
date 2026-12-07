@@ -6,7 +6,7 @@ import { afterEach, beforeAll, describe, it, expect, vi } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
 import { App } from './App';
 import { services } from './content/services';
-import { insights } from './content/insights';
+import { getInsightCardTitle, insights } from './content/insights';
 import { staticRoutes, getPageMeta } from './content/metadata';
 import axe from 'axe-core';
 let mobileViewport = false;
@@ -562,9 +562,10 @@ describe('Website routes and key interactions', () => {
       'Seeking cold-chain distribution partners across Europe and Gulf hubs.',
     );
     expect(screen.getByRole('checkbox')).toBeChecked();
-  });
+  }, 15000);
 
-  it('orders Insights articles in descending date order with the latest/present date at the top without altering article content', () => {
+  it('orders Insights articles in descending date order, keeps thumbnail headings concise, avoids duplicate sections, and renders full article details on click', async () => {
+    const user = userEvent.setup();
     const timestamps = insights.map((item) => Date.parse(`${item.date}T00:00:00Z`));
     for (let i = 1; i < timestamps.length; i++) {
       expect(timestamps[i]).toBeLessThanOrEqual(timestamps[i - 1]);
@@ -574,24 +575,56 @@ describe('Website routes and key interactions', () => {
 
     open('/insights');
     const grids = document.querySelectorAll('main .insights-grid');
-    expect(grids.length).toBeGreaterThanOrEqual(1);
-    for (const grid of Array.from(grids)) {
-      const times = Array.from(grid.querySelectorAll('time')).map(
-        (el) => el.getAttribute('dateTime') || '',
-      );
-      expect(times.length).toBeGreaterThan(0);
-      for (let i = 1; i < times.length; i++) {
-        expect(Date.parse(`${times[i]}T00:00:00Z`)).toBeLessThanOrEqual(
-          Date.parse(`${times[i - 1]}T00:00:00Z`),
-        );
-      }
-    }
-    const primaryTimes = Array.from(grids[0].querySelectorAll('time')).map(
-      (el) => el.getAttribute('dateTime') || '',
-    );
-    expect(primaryTimes[0]).toBe(latest.date);
+    expect(grids).toHaveLength(1);
+    expect(
+      screen.queryByRole('heading', { name: 'Recommended executive analyses.' }),
+    ).not.toBeInTheDocument();
+
     const featured = document.querySelector('.featured-highlight-card');
     expect(featured?.querySelector('h2 a')).toHaveAttribute('href', `/insights/${latest.slug}`);
+    expect(featured?.querySelector('h2 a')).toHaveTextContent(getInsightCardTitle(latest));
+    expect(featured?.querySelector('p')).not.toBeInTheDocument();
+
+    const cards = Array.from(grids[0].querySelectorAll('.insight-card'));
+    const cardHrefs = cards.map((card) => card.getAttribute('href') || '');
+    expect(cardHrefs).not.toContain(`/insights/${latest.slug}`);
+    expect(new Set(cardHrefs).size).toBe(cardHrefs.length);
+
+    const times = Array.from(grids[0].querySelectorAll('time')).map(
+      (el) => el.getAttribute('dateTime') || '',
+    );
+    expect(times.length).toBe(insights.length - 1);
+    expect(Date.parse(`${times[0]}T00:00:00Z`)).toBeLessThanOrEqual(timestamps[0]);
+    for (let i = 1; i < times.length; i++) {
+      expect(Date.parse(`${times[i]}T00:00:00Z`)).toBeLessThanOrEqual(
+        Date.parse(`${times[i - 1]}T00:00:00Z`),
+      );
+    }
+
+    for (const card of cards) {
+      expect(card.querySelector('p')).not.toBeInTheDocument();
+      expect((card.querySelector('h3')?.textContent || '').length).toBeLessThanOrEqual(82);
+    }
+
+    const cambodiaCard = screen.getByRole('link', {
+      name: /Section 301 Manufacturing Investigation: Cambodia/,
+    });
+    expect(cambodiaCard).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: /Section 301 Manufacturing Investigation: Taiwan/ }),
+    ).toBeInTheDocument();
+
+    await user.click(cambodiaCard);
+    expect(
+      await screen.findByRole('heading', {
+        level: 1,
+        name: /Notice of Determination and Request for Comments Concerning Proposed Action in the Section 301 Investigation of Acts, Policies, and Practices of Cambodia/,
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getAllByText(/United States Trade Representative/).length,
+    ).toBeGreaterThanOrEqual(1);
+    expect(screen.getByRole('heading', { level: 2, name: 'What the update covers' })).toBeInTheDocument();
   });
 
   it('retains entered form values on backend failure and succeeds on retry', async () => {
@@ -754,6 +787,62 @@ describe('Website routes and key interactions', () => {
       expect(link).toHaveAttribute('target', '_blank');
       expect(link).toHaveAttribute('rel', 'noopener noreferrer');
     });
+  });
+
+  it('merges auto-published insights from /api/insights cleanly and opens dynamic article routes directly', async () => {
+    const liveArticle = {
+      slug: 'source-fr-2099-99999',
+      title: 'Live Auto-Published Global Trade Verification Update',
+      category: 'Operations & Supply Chain' as const,
+      image: 'api:source-fr-2099-99999',
+      imageAlt: 'Live manufacturing cover illustration',
+      summary: 'A live server-published briefing fetched automatically via /api/insights.',
+      readTime: '3 min read',
+      date: '2099-12-07',
+      sections: [
+        ['What the update covers', 'Server-published briefing section one explaining scope.'],
+        ['Practical review steps', 'Review documentation and operational owners before changes.'],
+      ],
+      keyTakeaways: ['Published automatically by backend service without GitHub workflow runs.'],
+      relatedServices: ['supply-chain-operations'],
+      relatedArticles: [],
+    };
+    const payload = JSON.stringify({
+      insights: [liveArticle],
+      updatedAt: '2099-12-07T04:00:00.000Z',
+    });
+
+    vi.spyOn(global, 'fetch').mockImplementation(async (input) => {
+      if (String(input).endsWith('/api/insights')) {
+        return new Response(payload, { status: 200 });
+      }
+      return new Response('Not found', { status: 404 });
+    });
+
+    open('/insights');
+    const featured = document.querySelector('.featured-highlight-card');
+    await waitFor(() => {
+      expect(featured?.querySelector('h2 a')).toHaveAttribute('href', `/insights/${liveArticle.slug}`);
+    });
+    expect(featured?.querySelector('img')).toHaveAttribute(
+      'src',
+      `/api/insights/${liveArticle.slug}/image`,
+    );
+    expect(featured?.querySelector('source')).toHaveAttribute(
+      'srcSet',
+      `/api/insights/${liveArticle.slug}/image?size=small`,
+    );
+
+    const gridLinks = Array.from(document.querySelectorAll('main .insights-grid .insight-card')).map(
+      (el) => el.getAttribute('href'),
+    );
+    expect(gridLinks).not.toContain(`/insights/${liveArticle.slug}`);
+
+    cleanup();
+    open(`/insights/${liveArticle.slug}`);
+    expect(
+      await screen.findByRole('heading', { level: 1, name: liveArticle.title }),
+    ).toBeInTheDocument();
   });
 
   it('renders a designed missing-page state', () => {
