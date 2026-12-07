@@ -1,5 +1,66 @@
 [
   {
+    "date": "2026-12-07",
+    "category": "Technology & AI",
+    "image": "daily-insights/source-fr-2026-24702",
+    "imageAlt": "Half filled server racks",
+    "relatedServices": [
+      "data-analytics-ai"
+    ],
+    "relatedArticles": [],
+    "slug": "source-fr-2026-24702",
+    "title": "Self-Regulatory Organizations: Long-Term Stock Exchange, Inc.; Notice of Filing of Proposed Rule Change To Adopt a Voluntary Listing Segment With Standards Applicable To Operating Companies That Build or Rely Upon Artificial Intelligence Systems",
+    "summary": "A detailed briefing on Self-Regulatory Organizations: Long-Term Stock Exchange, Inc.; Notice of Filing of Proposed Rule Change To Adopt a Voluntary Listing Segment With Standards Applicable To Operating Companies That Build or Rely Upon Artificial Intelligence Systems",
+    "sections": [
+      [
+        "What the update covers",
+        "Securities and Exchange Commission published this notice on 7 December 2026. Its subject is Self-Regulatory Organizations: Long-Term Stock Exchange, Inc.; Notice of Filing of Proposed Rule Change To Adopt a Voluntary Listing Segment With Standards Applicable To Operating Companies That Build or Rely Upon Artificial Intelligence Systems. The extracts below provide the agency’s own explanation."
+      ],
+      [
+        "Status and dates",
+        "The Federal Register classifies this document as “Notice”. No timing information was provided in the notice’s dates section; check the complete document for any dates attached to individual provisions. Read the stated action and scope together: a notice can announce a review, an information collection or a proposed action, and should not be treated as a general instruction for every business in the sector."
+      ],
+      [
+        "Source context — from the source",
+        "“Pursuant to the provisions of Section 19(b)(1) under the Securities Exchange Act of 1934 (“Act”),[1] and Rule 19b-4 thereunder,[2] notice is hereby given that on November 19, 2026, Long-Term Stock Exchange, Inc. (“LTSE” or “Exchange”) filed with the Securities and Exchange Commission (“Commission”) the proposed rule change as described in Items I, II and III below, which Items have been prepared by the self-regulatory organization. The Commission is publishing this notice to solicit comments on the proposed rule change from interested persons.”"
+      ],
+      [
+        "I. Self-Regulatory Organization's Statement of the Terms of Substance of the Proposed Rule Change — from the source",
+        "“The Exchange is filing with the Commission a proposed rule change to adopt Rule 14.430 (Long-Term AI Leaders (“Long TAIL”) Segment), which would establish an elective listing segment for companies that develop, deploy, or operate frontier AI systems.[3] The text of the proposed rule change is available at the Exchange's website at https://longtermstockexchange.com/ and at the principal office of the Exchange.”"
+      ],
+      [
+        "Overview—Introductory Language in Proposed Rule 14.430 — from the source",
+        "“Proposed Rule 14.430 begins with introductory language that provides an overview of the proposed rule: “The Long TAIL Segment is a voluntary listing tier for securities issued by Segment Companies (defined below). For its securities to qualify for listing on the Long TAIL Segment, a Segment Company and its securities must satisfy all other applicable listing requirements in Chapter 14.””"
+      ],
+      [
+        "Practical review steps",
+        "Identify the systems, data flows and decisions that could be connected to the subject of this notice. Bring the system owner and the person responsible for data governance into the review. Compare the source with the documentation for actual deployments, rather than treating all AI tools as equivalent. Record unanswered questions and supporting evidence before changing controls or committing to a new supplier. A useful output is a system list with the business purpose, an owner, the information still needed and a date for the next review."
+      ],
+      [
+        "Read the complete notice in context",
+        "The source extracts above are selected portions of the published document. They do not reproduce its complete definitions, exceptions, tables, submission instructions or later corrections. Use the original notice linked above to check the parts relevant to your organization and follow any references that affect the question being reviewed. Keep the source publication date and document number with your notes so colleagues can work from the same version. The practical review steps are LinkQ’s general workflow suggestions; they are separate from the agency’s quoted text."
+      ]
+    ],
+    "keyTakeaways": [
+      "Source: Securities and Exchange Commission; document 2026-24702, published 7 December 2026.",
+      "Document type: Notice; check its scope in the original notice.",
+      "Check the complete notice for the scope and timing of individual provisions.",
+      "Assign a review owner and connect the source to the products, systems or activities your organization actually uses."
+    ],
+    "readTime": "3 min read",
+    "source": {
+      "publisher": "U.S. Federal Register",
+      "url": "https://www.federalregister.gov/documents/2026/12/07/2026-24702/self-regulatory-organizations-long-term-stock-exchange-inc-notice-of-filing-of-proposed-rule-change",
+      "date": "2026-12-07"
+    },
+    "imageCredit": {
+      "title": "Half filled server racks",
+      "creator": "Alexis Lê-Quôc from New York, United States",
+      "url": "https://commons.wikimedia.org/w/index.php?curid=12588711",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+    }
+  },
+  {
     "date": "2026-12-06",
     "category": "Industry Trends",
     "image": "daily-insights/ai-industry-2026-12-06-1",
