@@ -625,6 +625,7 @@ describe('Website routes and key interactions', () => {
       screen.getAllByText(/United States Trade Representative/).length,
     ).toBeGreaterThanOrEqual(1);
     expect(screen.getByRole('heading', { level: 2, name: 'What the update covers' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Executive Takeaways' })).not.toBeInTheDocument();
   });
 
   it('retains entered form values on backend failure and succeeds on retry', async () => {
@@ -843,6 +844,7 @@ describe('Website routes and key interactions', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: liveArticle.title }),
     ).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Executive Takeaways' })).not.toBeInTheDocument();
   });
 
   it('renders a designed missing-page state', () => {

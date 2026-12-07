@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { useInsights } from '../content/insights';
 import { brandName } from '../content/metadata';
 import { services, servicePath } from '../content/services';
@@ -100,40 +100,6 @@ export function InsightArticle() {
               ))}
             </ul>
           </section>
-        )}
-
-        {/* 6. Key Takeaways Callout Box */}
-        {a.keyTakeaways && a.keyTakeaways.length > 0 && (
-          <div
-            style={{
-              background: 'var(--pale)',
-              borderLeft: '4px solid var(--accent)',
-              padding: '28px 32px',
-              marginBlock: '40px',
-              borderRadius: '0 4px 4px 0',
-            }}
-          >
-            <h3
-              style={{
-                fontSize: '1.15rem',
-                margin: '0 0 16px 0',
-                display: 'flex',
-                alignItems: 'center',
-                gap: 10,
-                color: 'var(--text)',
-              }}
-            >
-              <CheckCircle2 size={22} color="var(--accent)" />
-              Executive Takeaways
-            </h3>
-            <ul style={{ margin: 0, paddingLeft: 20, display: 'flex', flexDirection: 'column', gap: 10 }}>
-              {a.keyTakeaways.map((takeaway, index) => (
-                <li key={index} style={{ fontSize: '0.96rem', lineHeight: 1.55, color: 'var(--text)' }}>
-                  {takeaway}
-                </li>
-              ))}
-            </ul>
-          </div>
         )}
 
         {/* 8. Related Consulting Services */}
