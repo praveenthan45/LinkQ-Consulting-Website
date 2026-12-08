@@ -1,5 +1,71 @@
 [
   {
+    "date": "2026-12-08",
+    "category": "Industry Trends",
+    "image": "daily-insights/ai-industry-2026-12-08-1",
+    "imageAlt": "Illustration for Establishing Predictable Production Rhythms",
+    "relatedServices": [
+      "manufacturing-consulting"
+    ],
+    "relatedArticles": [],
+    "title": "Establishing Predictable Production Rhythms",
+    "summary": "Achieving consistent output in small-scale manufacturing requires stabilizing the production environment through structured routines and clear process documentation.",
+    "sections": [
+      [
+        "Standardize the Physical Workspace",
+        "Efficiency begins with the arrangement of tools and materials. Assign a specific, marked home for every tool and component used in production. When employees spend less time searching for equipment, they maintain a faster, more reliable pace. For example, a furniture maker might paint outlines on their assembly table to designate exactly where drills and fasteners should rest. This visual management minimizes physical clutter and prevents the mental fatigue associated with constantly resetting a disorganized workspace."
+      ],
+      [
+        "Define Task Sequences",
+        "Every product should follow the same path through your workshop. Create step-by-step guides for each task, emphasizing the order of operations rather than individual speed. If your team assembles customized lamps, ensure the wiring step always occurs before the decorative housing is attached. This sequence ensures that quality checks occur at the right time. By standardizing the order, you make it easier to identify exactly where a defect originated, allowing for faster adjustments and reduced rework."
+      ],
+      [
+        "Implement Time-Based Benchmarks",
+        "Set reasonable time expectations for each phase of production without pushing for unsustainable speed. Use a stopwatch to track how long a standard unit takes to pass through each station during a typical day. For a candle manufacturer, this might mean tracking the cooling time versus the pouring time. When you know how long the process should take, you can spot bottlenecks quickly. If one station consistently falls behind, you know exactly where to provide extra support."
+      ]
+    ],
+    "keyTakeaways": [
+      "Organize tools with dedicated spots to minimize wasted movement.",
+      "Track duration per station to pinpoint and resolve production bottlenecks."
+    ],
+    "slug": "ai-industry-2026-12-08-1",
+    "readTime": "2 min read",
+    "aiGenerated": true
+  },
+  {
+    "date": "2026-12-08",
+    "category": "Operations & Supply Chain",
+    "image": "daily-insights/ai-industry-2026-12-08-2",
+    "imageAlt": "Illustration for Cultivating Diverse Sourcing Networks",
+    "relatedServices": [
+      "supply-chain-operations"
+    ],
+    "relatedArticles": [],
+    "title": "Cultivating Diverse Sourcing Networks",
+    "summary": "Building a reliable supply chain depends on fostering multiple vendor options to prevent operational disruptions when one provider experiences delays.",
+    "sections": [
+      [
+        "Categorize Your Critical Inputs",
+        "Audit your inventory to determine which parts are essential to your final product versus those that are easily substituted. If your business produces organic soap, your essential oils might be a critical, niche input, while cardboard shipping boxes are commodities. Assign higher priority to building deep relationships with providers of your unique, hard-to-source components. Knowing the difference allows you to allocate your limited administrative time toward securing the vendors that keep your business running during market fluctuations."
+      ],
+      [
+        "Develop Secondary Vendor Profiles",
+        "Never rely solely on one supplier for a mission-critical component. Even if a primary partner offers the best price, keep a secondary contact established for every vital input. Periodically place small, test orders with these backups to ensure their processes are current and their quality meets your needs. For a local coffee roaster, this might involve sourcing green beans from two different regions or distributors. This redundancy provides an immediate alternative if your primary source faces logistical challenges."
+      ],
+      [
+        "Maintain Regular Communication Cycles",
+        "Supply chain stability relies on information sharing. Schedule quarterly check-ins with your main suppliers to discuss upcoming inventory trends or potential capacity issues. Instead of only reaching out when placing an order, engage in proactive dialogue about market conditions. If a hardware store owner talks regularly with their fastener supplier, they may receive early warnings about industry-wide material shortages. This advance notice provides the window of time necessary to adjust your ordering schedule or seek out alternative materials."
+      ]
+    ],
+    "keyTakeaways": [
+      "Identify and prioritize critical inputs that require redundant supply sources.",
+      "Engage in recurring dialogues with vendors to anticipate and manage potential shortages."
+    ],
+    "slug": "ai-industry-2026-12-08-2",
+    "readTime": "2 min read",
+    "aiGenerated": true
+  },
+  {
     "date": "2026-12-07",
     "category": "Technology & AI",
     "image": "daily-insights/source-fr-2026-24702",
