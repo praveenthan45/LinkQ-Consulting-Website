@@ -1,5 +1,60 @@
 [
   {
+    "date": "2026-12-11",
+    "category": "Operations & Supply Chain",
+    "image": "daily-insights/source-fr-2026-25112",
+    "imageAlt": "Illustration for Information Collection; Implementation of Federal Acquisition Supply Chain Security Act (FASCSA) Orders",
+    "relatedServices": [
+      "supply-chain-operations"
+    ],
+    "relatedArticles": [],
+    "slug": "source-fr-2026-25112",
+    "title": "Information Collection; Implementation of Federal Acquisition Supply Chain Security Act (FASCSA) Orders",
+    "summary": "In accordance with the Paperwork Reduction Act of 1995 and OMB regulations, OFPP, DoD, GSA, and NASA invite the public to comment on an extension concerning the implementation of the Federal Acquisition Supply Chain Security Act (FASCSA) orders. […]",
+    "sections": [
+      [
+        "What the update covers",
+        "Office of Federal Procurement Policy (OFPP), Office of Management and Budget (OMB); Department of Defense (DOD); General Services Administration (GSA); and National Aeronautics and Space Administration (NASA) published this notice on 10 December 2026. The agency summarizes it as follows: “In accordance with the Paperwork Reduction Act of 1995 and OMB regulations, OFPP, DoD, GSA, and NASA invite the public to comment on an extension concerning the implementation of the Federal Acquisition Supply Chain Security Act (FASCSA) orders. OFPP, DoD, GSA, and NASA invite comments on: whether the proposed collection of information is necessary for the proper performance of the functions of Federal Government acquisitions, including whether the information will have practical utility; the accuracy of the estimate of the burden of the proposed information collection; ways to enhance the quality, utility, and clarity of the information to be collected; and ways to minimize the burden of the information collection on respondents, including the use of automated collection techniques or other forms of information technology. OMB has approved this information collection for use through April 30, 2027. OFPP, DoD, GSA, and NASA propose that OMB extend its approval for use for three additional years beyond the current expiration date.”"
+      ],
+      [
+        "Status and dates",
+        "The Federal Register classifies this document as “Notice”. The stated action is “Notice and request for comments”. The notice gives the following timing information: “OFPP, DoD, GSA, and NASA will consider all comments received by February 8, 2027.” Read the stated action and scope together: a notice can announce a review, an information collection or a proposed action, and should not be treated as a general instruction for every business in the sector."
+      ],
+      [
+        "A. OMB Control Number, Title, and Any Associated Form(s) — from the source",
+        "“9000-0205, Implementation of Federal Acquisition Supply Chain Security Act (FASCSA) Orders”"
+      ],
+      [
+        "B. Need and Uses — from the source",
+        "“The rulemaking for the Revolutionary Federal Acquisition Regulation Overhaul (RFO) will potentially result in revisions to this information collection. This justification supports clearance of an extension of the collection to preserve the current approval while the RFO rulemaking is finalized. This clearance covers the information that offerors and contractors must submit to comply with the following FAR requirements: FAR 52.204-29, Federal Acquisition Supply Chain Security Act Orders-Representation and Disclosures. This provision prohibits contractors from providing or using as part of the performance of the contract any covered article, or any products or services produced or provided by a source, if the covered article or the source is subject to an applicable FASCSA order identified in the clause at FAR 52.204-30(b)(1). By submitting an offer, offerors are representing compliance with the prohibition. If an offeror cannot represent compliance with the prohibition, then the offeror must disclose the following information in accordance with FAR 52.204-29(e): (1) Name of the product or service provided to the Government; (2) Name of the covered article or source subject to an FASCA order; (3) If applicable, name of the vendor, including the Commercial and Government Entity code and unique entity identifier (if known), that supplied the covered article or the product or service to the Offeror; […]”"
+      ],
+      [
+        "C. Annual Burden — from the source",
+        "“Obtaining Copies: Requesters may obtain a copy of the information collection documents from the GSA Regulatory Secretariat Division by calling 202-501-4755 or emailing GSARegSec@gsa.gov. Please cite OMB Control No. 9000-0205, Implementation of Federal Acquisition Supply Chain Security Act (FASCSA) Orders.”"
+      ],
+      [
+        "Practical review steps",
+        "Map the products, suppliers and trade lanes that could be connected to the subject of this notice. Ask procurement and logistics colleagues to check which information is already available in purchase orders, shipment records and supplier declarations. Record gaps as questions for the appropriate specialist instead of assuming that every supplier or shipment is affected. Keep one controlled copy of the evidence and agree who will follow up. This creates a practical review record before anyone changes a shipping instruction, supplier requirement or commercial commitment."
+      ],
+      [
+        "Read the complete notice in context",
+        "The source extracts above are selected portions of the published document. They do not reproduce its complete definitions, exceptions, tables, submission instructions or later corrections. Use the original notice linked above to check the parts relevant to your organization and follow any references that affect the question being reviewed. Keep the source publication date and document number with your notes so colleagues can work from the same version. The practical review steps are LinkQ’s general workflow suggestions; they are separate from the agency’s quoted text."
+      ]
+    ],
+    "keyTakeaways": [
+      "Source: Office of Federal Procurement Policy (OFPP), Office of Management and Budget (OMB); Department of Defense (DOD); General Services Administration (GSA); and National Aeronautics and Space Administration (NASA); document 2026-25112, published 10 December 2026.",
+      "Stated action: Notice and request for comments.",
+      "OFPP, DoD, GSA, and NASA will consider all comments received by February 8, 2027.",
+      "Assign a review owner and connect the source to the products, systems or activities your organization actually uses."
+    ],
+    "readTime": "5 min read",
+    "source": {
+      "publisher": "U.S. Federal Register",
+      "url": "https://www.federalregister.gov/documents/2026/12/10/2026-25112/information-collection-implementation-of-federal-acquisition-supply-chain-security-act-fascsa-orders",
+      "date": "2026-12-10"
+    }
+  },
+  {
     "date": "2026-12-10",
     "category": "Technology & AI",
     "image": "daily-insights/ai-industry-2026-12-10-1",
