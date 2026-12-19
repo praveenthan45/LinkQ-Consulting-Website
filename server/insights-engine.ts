@@ -209,7 +209,8 @@ export async function prepareDailyInsightsBatch({
     await trySourceWindow(7, 20);
   }
 
-  // Pass 3: AI fallback when configured; otherwise widen once more to 14 days.
+  // Pass 3: Try AI, then older unpublished notices if AI is unavailable or cannot produce a draft.
+  let aiFailure: unknown;
   if (!selectedPosts.length) {
     const apiKey = geminiApiKey?.trim();
     if (apiKey) {
@@ -228,10 +229,15 @@ export async function prepareDailyInsightsBatch({
         selected.map(({ term }) => term),
         existingArticles.map(({ title }) => title),
         fetcher,
-      );
-      for (const [index, draft] of drafts.entries()) {
-        const topic = selected[index];
-        const slug = `ai-industry-${date}-${index + 1}`;
+        logger,
+      ).catch((error: unknown) => {
+        aiFailure = error;
+        logger.warn('AI Insights fallback failed. Checking the wider source window.', error);
+        return [];
+      });
+      for (const { topicIndex, draft } of drafts) {
+        const topic = selected[topicIndex];
+        const slug = `ai-industry-${date}-${topicIndex + 1}`;
         if (seenSlugs.has(slug)) continue;
         seenSlugs.add(slug);
         selectedPosts.push({
@@ -245,12 +251,14 @@ export async function prepareDailyInsightsBatch({
           },
         });
       }
-    } else if (!allSourcesFailed) {
+    }
+    if (!selectedPosts.length && !allSourcesFailed) {
       await trySourceWindow(14, 24);
     }
   }
 
   if (!selectedPosts.length) {
+    if (aiFailure) throw aiFailure;
     if (allSourcesFailed && !geminiApiKey?.trim()) {
       throw new Error('All Federal Register lookups failed and GEMINI_API_KEY is unavailable.');
     }

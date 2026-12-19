@@ -35,11 +35,11 @@ const responseSchema = z.object({
     .min(1),
 });
 
-export async function generateInsightFallback(
+async function requestDrafts(
   apiKey: string,
   topics: readonly string[],
-  existingTitles: string[],
-  fetcher: typeof fetch = fetch,
+  titlesToAvoid: readonly string[],
+  fetcher: typeof fetch,
 ) {
   const response = await fetcher(
     'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent',
@@ -60,7 +60,8 @@ export async function generateInsightFallback(
               {
                 text: [
                   `Write one article per topic in the same order: ${topics.join('; ')}.`,
-                  `Avoid repeating these titles and angles: ${JSON.stringify(existingTitles.slice(0, 40))}.`,
+                  'Choose a specific new business problem and practical angle for each topic.',
+                  `Avoid repeating these titles and angles: ${JSON.stringify(titlesToAvoid)}.`,
                   'Return a JSON object with an articles array. Each article needs a title, a short summary, exactly three sections with heading and text (about 60–90 words each), and exactly two short keyTakeaways.',
                 ].join('\n'),
               },
@@ -80,24 +81,69 @@ export async function generateInsightFallback(
     .filter((part) => !part.thought)
     .map((part) => part.text ?? '')
     .join('');
-  let drafts;
   try {
-    drafts = z
+    return z
       .object({ articles: z.array(article).length(topics.length) })
       .parse(JSON.parse(output)).articles;
   } catch {
     throw new Error('Gemini returned an invalid Insights fallback batch.');
   }
+}
 
-  const titleKey = (title: string) => title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+const titleKey = (title: string) => title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+const maxDraftAttempts = 3;
+type Draft = Omit<z.infer<typeof article>, 'sections'> & { sections: [string, string][] };
+
+export async function generateInsightFallback(
+  apiKey: string,
+  topics: readonly string[],
+  existingTitles: string[],
+  fetcher: typeof fetch = fetch,
+  logger: Pick<Console, 'warn'> = console,
+) {
   const seen = new Set(existingTitles.map(titleKey));
-  return drafts.map((draft) => {
-    const key = titleKey(draft.title);
-    if (!key || seen.has(key)) throw new Error('Gemini returned a duplicate Insights title.');
-    seen.add(key);
-    return {
-      ...draft,
-      sections: draft.sections.map(({ heading, text }): [string, string] => [heading, text]),
-    };
+  const avoidNext = new Set<string>();
+  const accepted = new Map<number, Draft>();
+  let pending = topics.map((_, index) => index);
+
+  for (let attempt = 0; attempt < maxDraftAttempts && pending.length; attempt++) {
+    let drafts;
+    try {
+      drafts = await requestDrafts(
+        apiKey,
+        pending.map((index) => topics[index]),
+        [...new Set([...avoidNext, ...existingTitles])].slice(0, 40),
+        fetcher,
+      );
+    } catch (error) {
+      if (!accepted.size) throw error;
+      logger.warn('Gemini could not complete the remaining Insights drafts.', error);
+      break;
+    }
+
+    const retry: number[] = [];
+    for (const [index, draft] of drafts.entries()) {
+      const topicIndex = pending[index];
+      const key = titleKey(draft.title);
+      avoidNext.add(draft.title);
+      if (!key || seen.has(key)) {
+        retry.push(topicIndex);
+        continue;
+      }
+      seen.add(key);
+      accepted.set(topicIndex, {
+        ...draft,
+        sections: draft.sections.map(({ heading, text }) => [heading, text]),
+      });
+    }
+    pending = retry;
+  }
+
+  if (!accepted.size && pending.length) {
+    throw new Error('Gemini could not generate a unique Insights title after three attempts.');
+  }
+  return topics.flatMap((_, topicIndex) => {
+    const draft = accepted.get(topicIndex);
+    return draft ? [{ topicIndex, draft }] : [];
   });
 }
