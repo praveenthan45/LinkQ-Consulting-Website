@@ -1,5 +1,77 @@
 [
   {
+    "date": "2026-12-19",
+    "category": "Operations & Supply Chain",
+    "image": "daily-insights/ai-industry-2026-12-19-1",
+    "imageAlt": "Philipsburg - Midas 'Ro-Ro' Ship in Container Port (9039181072)",
+    "relatedServices": [
+      "supply-chain-operations"
+    ],
+    "relatedArticles": [],
+    "title": "Mitigating Bottlenecks via Vendor Proximity Tiers",
+    "summary": "This article explores how small businesses can stabilize supply chains by categorizing suppliers based on geographic and operational proximity to reduce lead-time variability.",
+    "sections": [
+      [
+        "Categorize Your Supply Base",
+        "Start by auditing your current suppliers and assigning them into tiers based on transit time and communication latency. A tier-one vendor might be a local provider reachable by a short drive, while a tier-three vendor requires international shipping. By mapping these, you visualize your dependency on long-distance logistics. For example, a bakery might label a local mill as tier-one for flour, while a specialty spice provider in another country is tier-three. This mapping reveals where your vulnerabilities currently reside."
+      ],
+      [
+        "Strategize Buffer Stock by Tier",
+        "Apply different inventory management strategies to each tier. You do not need to hold large buffers for local vendors, but you must maintain safety stock for your tier-three suppliers. If your candle business imports glass jars from overseas, treat those as high-risk assets and maintain a three-month buffer. Conversely, for locally sourced soy wax, order in smaller, frequent batches to free up cash flow. This tiered approach prevents overstocking while ensuring that your production cycle remains uninterrupted during shipping delays."
+      ],
+      [
+        "Cultivate Relationships to Shorten Distance",
+        "Actively search for secondary vendors that can move up into higher tiers. If you rely on a distant component provider, look for local machine shops or distributors that carry similar items. Even if unit costs are slightly higher, the reduced shipping cost and increased reliability often yield higher net profitability. A furniture maker might find a local wood supplier who is more expensive but eliminates the uncertainty of transcontinental freight, ultimately allowing for leaner, more predictable manufacturing cycles."
+      ]
+    ],
+    "keyTakeaways": [
+      "Map all suppliers by physical distance and lead-time reliability to expose hidden risks.",
+      "Adjust inventory buffer levels based on the specific risk tier of each vendor."
+    ],
+    "slug": "ai-industry-2026-12-19-1",
+    "readTime": "2 min read",
+    "aiGenerated": true,
+    "imageCredit": {
+      "title": "Philipsburg - Midas 'Ro-Ro' Ship in Container Port (9039181072)",
+      "creator": "Roger W from Sarasota, Florida, U.S.A.",
+      "url": "https://commons.wikimedia.org/w/index.php?curid=48466483",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+    }
+  },
+  {
+    "date": "2026-12-19",
+    "category": "Technology & AI",
+    "image": "daily-insights/ai-industry-2026-12-19-2",
+    "imageAlt": "Illustration for Refining Decision-Making with AI-Assisted Forecasting",
+    "relatedServices": [
+      "data-analytics-ai"
+    ],
+    "relatedArticles": [],
+    "title": "Refining Decision-Making with AI-Assisted Forecasting",
+    "summary": "This article examines how small businesses can move beyond intuitive guessing by using AI tools to process historical sales data for more accurate inventory and staffing predictions.",
+    "sections": [
+      [
+        "Clean Your Historical Data",
+        "AI models are only as effective as the data they ingest. Before implementing predictive tools, spend time standardizing your past sales records. Remove outliers caused by one-time events, such as a major store renovation or a global supply chain disruption. If you run a small apparel store, ensure your data clearly distinguishes between seasonal trends and random spikes. Clean, consistent data acts as the fuel for your forecasting engine, ensuring that predictions remain grounded in typical consumer behavior rather than anomalies."
+      ],
+      [
+        "Select Targeted Forecasting Tools",
+        "Avoid expensive, all-encompassing enterprise software. Look for modular AI tools that focus specifically on inventory demand or staff scheduling. Use these tools to analyze your sales patterns over the last three years to identify recurring peaks. For instance, a coffee shop might use a tool to predict morning rush hour demand based on historical traffic patterns and weather trends. By narrowing the tool's focus, you can validate its logic quickly and integrate it into your weekly operations without complex onboarding requirements."
+      ],
+      [
+        "Maintain Human Oversight in Loops",
+        "Never automate final decisions without a human review phase. Treat AI predictions as a supplemental data point rather than a final command. If the system suggests doubling your inventory for the holidays, compare that against your own intuition and current market observations. A manager should always act as the final gatekeeper, adjusting the AI's suggestions based on soft intelligence like recent neighborhood feedback. This hybrid model ensures your business remains agile, leveraging technology while retaining the personal touch of human judgment."
+      ]
+    ],
+    "keyTakeaways": [
+      "Prepare clean, anomaly-free historical data before using predictive modeling tools.",
+      "Use AI as a consultant to provide data-driven suggestions, but keep human oversight for final decisions."
+    ],
+    "slug": "ai-industry-2026-12-19-2",
+    "readTime": "2 min read",
+    "aiGenerated": true
+  },
+  {
     "date": "2026-12-18",
     "category": "Industry Trends",
     "image": "daily-insights/ai-industry-2026-12-18-1",
