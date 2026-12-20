@@ -1,5 +1,77 @@
 [
   {
+    "date": "2026-12-21",
+    "category": "Industry Trends",
+    "image": "daily-insights/ai-industry-2026-12-21-1",
+    "imageAlt": "Meny supermarket shelves Tønsberg Norway Snacks 2017-09-20 01",
+    "relatedServices": [
+      "fmcg-consulting"
+    ],
+    "relatedArticles": [],
+    "title": "Minimizing Allergen Liability Through Visual Hierarchies",
+    "summary": "This guide helps small food producers organize label data to prioritize safety and reduce consumer confusion without cluttering the package design.",
+    "sections": [
+      [
+        "Prioritize Mandatory Data Blocks",
+        "Start by designating a fixed space on your label exclusively for the 'Contains' statement. When a bakery produces both nut-free cookies and almond tarts, clarity is the best risk mitigation strategy. Instead of weaving ingredients into a long paragraph, place all potential allergens in a bold, isolated block below the ingredient list. By establishing this visual hierarchy early, you ensure that customers—and your production team—can identify risks at a single glance, preventing errors during the packaging phase."
+      ],
+      [
+        "Implement Consistent Typography Rules",
+        "Inconsistent font sizes often lead to missed ingredient disclosures. Establish a standard where your allergen warnings always use a specific typeface, weight, and high-contrast color. For example, a small granola business might choose a heavy sans-serif font for all precautionary 'may contain' notes. This consistency helps your team recognize when a label is complete and ensures that your layout remains predictable even as your product line expands to include more complex flavor profiles or mixed-ingredient boxes."
+      ],
+      [
+        "Standardize Pre-Print Approval Processes",
+        "Before committing to a full print run, create a 'master template' that includes only the immutable data, such as your facility's allergen handling notice. For a hot sauce company, this might mean having a standard footer that never changes, regardless of the individual batch label. By separating static safety information from variable batch data, you create a system where the most critical information is locked in, reducing the likelihood of forgetting a required disclosure during the printing of small batches."
+      ]
+    ],
+    "keyTakeaways": [
+      "Isolate allergen disclosures from narrative ingredient lists to prevent oversight.",
+      "Use distinct, consistent typography to make safety information immediately recognizable."
+    ],
+    "slug": "ai-industry-2026-12-21-1",
+    "readTime": "2 min read",
+    "aiGenerated": true,
+    "imageCredit": {
+      "title": "Meny supermarket shelves Tønsberg Norway Snacks 2017-09-20 01",
+      "creator": "Wolfmann",
+      "url": "https://commons.wikimedia.org/w/index.php?curid=62803029",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  {
+    "date": "2026-12-21",
+    "category": "Industry Trends",
+    "image": "daily-insights/ai-industry-2026-12-21-2",
+    "imageAlt": "Illustration for Curating Internal Knowledge Hubs for Technical Proficiency",
+    "relatedServices": [
+      "education-consulting"
+    ],
+    "relatedArticles": [],
+    "title": "Curating Internal Knowledge Hubs for Technical Proficiency",
+    "summary": "Learn how to transform scattered educational materials into a structured internal library that accelerates team onboarding and skill mastery.",
+    "sections": [
+      [
+        "Structure Knowledge by Workflow Stage",
+        "Avoid dumping documents into a folder. Instead, organize your educational content based on the actual tasks your team performs. If you are a landscape design firm, create learning 'paths' that group videos on irrigation design separately from soil analysis techniques. By aligning your technology platform with the sequence of a project, you provide context for every learning module. This approach prevents employees from feeling overwhelmed by irrelevant information while ensuring they master specific skills exactly when they need them."
+      ],
+      [
+        "Utilize Micro-Learning for Rapid Retention",
+        "Long-form training videos often go unwatched because they feel like a time commitment. Break complex technical skills into three-minute bursts of 'micro-learning.' For a software agency, this could involve short screen-recorded clips demonstrating how to execute a single code deployment step. Because these modules are short, they are easier to reference during actual work hours. This creates a culture of 'just-in-time' learning where staff can solve a specific technical roadblock without having to sit through unrelated, hour-long lectures."
+      ],
+      [
+        "Standardize Metadata for Easy Retrieval",
+        "A repository is only as good as its search function. Apply a strict naming convention to all training assets, including tags for the role, the software tool, and the level of difficulty. For instance, a marketing agency should tag assets as 'Advanced_Analytics_CRM_Part1.' When an employee struggles with a specific dashboard configuration, they can find the exact relevant asset instantly. Clean metadata turns your educational technology into a functional library rather than a digital junk drawer that no one uses."
+      ]
+    ],
+    "keyTakeaways": [
+      "Map educational content to specific task workflows to increase relevance and application.",
+      "Use micro-learning modules and rigorous tagging to make internal knowledge searchable and digestible."
+    ],
+    "slug": "ai-industry-2026-12-21-2",
+    "readTime": "2 min read",
+    "aiGenerated": true
+  },
+  {
     "date": "2026-12-20",
     "category": "Technology & AI",
     "image": "daily-insights/ai-industry-2026-12-20-1",
