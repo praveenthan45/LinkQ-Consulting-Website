@@ -1,0 +1,195 @@
+.investor-hero h1 {
+  max-width: 15ch;
+  text-wrap: balance;
+}
+
+.investor-directory {
+  background: var(--pale);
+}
+
+.investor-directory-heading {
+  margin-block-end: clamp(28px, 4vw, 48px);
+}
+
+.investor-directory-heading h2 {
+  margin-block-end: 14px;
+  text-wrap: balance;
+}
+
+.investor-directory-heading p {
+  max-width: 74ch;
+  color: var(--muted);
+}
+
+.investor-directory a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.investor-list {
+  display: grid;
+  gap: clamp(18px, 3vw, 36px);
+}
+
+.investor-profile {
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.5fr);
+  align-items: start;
+  gap: clamp(24px, 4vw, 60px);
+  padding: clamp(20px, 4vw, 48px);
+  border: 1px solid var(--line);
+  background: var(--white);
+}
+
+@media (min-width: 768px) {
+  .investor-profile:nth-child(even) {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.7fr);
+    reading-flow: grid-rows;
+  }
+
+  .investor-profile:nth-child(even) .investor-profile-copy {
+    grid-area: 1 / 1;
+  }
+
+  .investor-profile:nth-child(even) .investor-portrait {
+    grid-area: 1 / 2;
+  }
+}
+
+.investor-portrait {
+  min-width: 0;
+  margin: 0;
+}
+
+.investor-portrait-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 6;
+  object-fit: cover;
+  object-position: center 25%;
+  background: var(--pale);
+}
+
+.investor-portrait-mukesh-ambani {
+  object-position: 78% center;
+}
+
+.investor-portrait figcaption {
+  margin-block-start: 10px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.investor-profile-copy .eyebrow {
+  margin: 0 0 12px;
+}
+
+.investor-profile h3 {
+  margin: 0;
+  font-size: clamp(1.65rem, 3vw, 2.65rem);
+}
+
+.investor-bio {
+  max-width: 62ch;
+  margin-block: 12px 10px;
+  color: var(--muted);
+}
+
+.investor-profile-industries {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+}
+
+.investor-profile-industries a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding-inline: 10px;
+  background: var(--pale);
+  font-size: 0.82rem;
+}
+
+.investor-facts {
+  margin-block: 0 22px;
+}
+
+.investor-facts dt {
+  margin-block-end: 5px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.investor-facts dd,
+.investor-deal-amount {
+  margin: 0;
+  font-size: clamp(1.1rem, 1.9vw, 1.6rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.investor-deals-heading {
+  margin: 0 0 10px;
+  font-size: 1rem;
+}
+
+.investor-deals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.investor-deals li {
+  padding: 16px 16px 6px;
+  background: var(--pale);
+}
+
+.investor-deals h5 {
+  margin: 0 0 5px;
+  font-size: 0.9rem;
+}
+
+.investor-deal-detail {
+  margin: 10px 0 0;
+  font-size: 0.87rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.investor-deal-detail span {
+  display: block;
+  margin-block-start: 3px;
+  color: var(--muted);
+}
+
+.investor-source {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 767px) {
+  .investor-profile {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .investor-portrait-image {
+    aspect-ratio: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .investor-deals {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

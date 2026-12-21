@@ -14,6 +14,7 @@ import {
 } from './pages/Pages';
 import { Contact } from './pages/Contact';
 import { Events, EventDetail } from './pages/Events';
+import { Investor } from './pages/Investor';
 import { Legal } from './pages/Legal';
 
 export function App() {
@@ -33,6 +34,7 @@ export function App() {
           <Route path="insights/:slug" element={<InsightArticle />} />
           <Route path="events" element={<Events />} />
           <Route path="events/:slug" element={<EventDetail />} />
+          <Route path="investor" element={<Investor />} />
           <Route path="contact" element={<Contact />} />
           <Route path="privacy-policy" element={<Legal />} />
           <Route path="terms-of-use" element={<Legal />} />

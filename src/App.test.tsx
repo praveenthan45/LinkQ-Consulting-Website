@@ -746,7 +746,7 @@ describe('Website routes and key interactions', () => {
       }),
     ).not.toBeInTheDocument();
 
-    await user.click(within(screen.getByRole('navigation', { name: 'Main navigation' })).getByRole('link', { name: 'About us' }));
+    await user.click(within(screen.getByRole('navigation', { name: 'Main navigation' })).getByRole('link', { name: 'Who we are' }));
     expect(
       await within(screen.getByRole('navigation', { name: 'Main navigation' })).findByRole('link', {
         name: 'Book a consultation',

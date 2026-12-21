@@ -51,14 +51,14 @@ const navigation = [
   ['/collaboration', 'Collaboration'],
   ['/insights', 'Insights'],
   ['/events', 'Events'],
-  ['/about', 'About us'],
-  ['/contact', 'Contact'],
+  ['/about', 'Who we are'],
+  ['/investor', 'Investor'],
 ] as const;
 
 const navLinksAfterDropdowns = [
   ['/events', 'Events'],
-  ['/about', 'About us'],
-  ['/contact', 'Contact'],
+  ['/about', 'Who we are'],
+  ['/investor', 'Investor'],
 ] as const;
 
 const desktopHoverQuery = '(min-width: 1024px) and (hover: hover) and (pointer: fine)';

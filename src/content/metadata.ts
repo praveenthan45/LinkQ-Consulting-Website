@@ -14,6 +14,7 @@ export const staticRoutes = [
   '/collaboration',
   '/insights',
   '/events',
+  '/investor',
   '/contact',
   '/privacy-policy',
   '/terms-of-use',
@@ -46,6 +47,10 @@ const titles: Record<string, [string, string]> = {
   '/events': [
     'Industry events',
     'Browse upcoming international trade fairs and conferences by industry, date, and event type, with links to the organizers.',
+  ],
+  '/investor': [
+    'Global investors in the market',
+    'Explore global investor profiles across the eight LinkQ industries, with net worth estimates and sourced investment examples.',
   ],
   '/contact': [
     'Start a conversation',
@@ -88,7 +93,7 @@ export function getPageMeta(path: string) {
   return {
     title: path === '/' ? `${brandName} | ${entry[0]}` : `${entry[0]} | ${brandName}`,
     description: entry[1],
-    image: `${siteUrl}/images/${s?.coverImage || ind?.heroImage || ind?.image || a?.image || (path === '/collaboration' ? 'collab-hero' : path.startsWith('/events') ? 'events-forum' : path.startsWith('/insights') ? 'insight-manufacturing' : 'hero')}.webp`,
+    image: `${siteUrl}/images/${s?.coverImage || ind?.heroImage || ind?.image || a?.image || (path === '/collaboration' ? 'collab-hero' : path.startsWith('/events') ? 'events-forum' : path.startsWith('/insights') ? 'insight-manufacturing' : path === '/investor' ? 'investor-hero' : 'hero')}.webp`,
     canonical,
     noindex: !canonical,
     service: s,
