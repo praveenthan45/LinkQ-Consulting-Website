@@ -50,7 +50,7 @@ const titles: Record<string, [string, string]> = {
   ],
   '/investor': [
     'Global investors in the market',
-    'Explore global investor profiles across the eight LinkQ industries, with net worth estimates and sourced investment examples.',
+    'Explore five global investor profiles with net worth estimates, sourced deals, and an illustrative portfolio.',
   ],
   '/contact': [
     'Start a conversation',

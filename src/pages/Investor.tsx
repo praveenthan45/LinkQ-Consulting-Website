@@ -4,9 +4,19 @@ import { Breadcrumb, PageHero } from '../components/Common';
 import { CTA } from '../components/Layout';
 import { industries } from '../content/industries';
 import { investorProfiles, wealthSource } from '../content/investors';
+import { InvestorPerspectives } from './InvestorPerspectives';
+import { InvestorShowcase } from './InvestorShowcase';
 import './investor.css';
 
 const industryBySlug = new Map(industries.map((industry) => [industry.slug, industry]));
+const featuredInvestorSlugs = new Set([
+  'mukesh-ambani',
+  'elon-musk',
+  'jorge-paulo-lemann',
+  'michael-milken',
+  'rodolphe-saade',
+]);
+const featuredInvestors = investorProfiles.filter((profile) => featuredInvestorSlugs.has(profile.slug));
 
 export function Investor() {
   return (
@@ -31,7 +41,7 @@ export function Investor() {
             </p>
           </div>
           <div className="investor-list">
-            {investorProfiles.map((profile) => (
+            {featuredInvestors.map((profile) => (
               <article key={profile.slug} className="investor-profile" aria-labelledby={profile.slug}>
                 <figure className="investor-portrait">
                   <img
@@ -97,6 +107,8 @@ export function Investor() {
           </div>
         </div>
       </section>
+      <InvestorShowcase />
+      <InvestorPerspectives investors={featuredInvestors} />
       <CTA />
     </>
   );

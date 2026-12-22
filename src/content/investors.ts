@@ -279,7 +279,7 @@ export const investorProfiles: InvestorProfile[] = [
       {
         company: 'Liebherr',
         investor: 'Fortescue and Liebherr',
-        amount: 'US$2.8 billion',
+        amount: '$2.8 billion',
         detail: 'Total value of the 2024 partnership for electric mining equipment and associated systems.',
         url: 'https://www.fortescue.com/en/articles/fortescue-signs-us-28-billion-green-equipment-partnership-with-liebherr',
       },
@@ -305,14 +305,14 @@ export const investorProfiles: InvestorProfile[] = [
       {
         company: 'H.J. Heinz',
         investor: '3G Capital and Berkshire Hathaway',
-        amount: 'US$28 billion',
+        amount: '$28 billion',
         detail: '2013 acquisition value including assumed Heinz debt.',
         url: 'https://www.berkshirehathaway.com/news/feb1413.pdf',
       },
       {
         company: 'Skechers',
         investor: '3G Capital',
-        amount: 'US$9.4 billion',
+        amount: '$9.4 billion',
         detail: 'Reported value of the 2025 agreement to take the footwear company private.',
         url: 'https://economia.uol.com.br/noticias/reuters/2025/05/05/3g-capital-faz-acordo-de-us94-bi-para-comprar-norte-americana-skechers.htm',
       },
@@ -339,14 +339,14 @@ export const investorProfiles: InvestorProfile[] = [
       {
         company: 'Knowledge Universe',
         investor: 'Michael Milken, Lowell Milken and Larry Ellison',
-        amount: 'US$500 million',
+        amount: '$500 million',
         detail: 'Reported joint founding investment in the education and training group in 1996.',
         url: 'https://www.edweek.org/leadership/education-firm-charts-growth-of-its-universe/1999/08',
       },
       {
         company: 'KinderCare Learning Centers',
         investor: 'Knowledge Learning Corporation',
-        amount: 'About US$1 billion',
+        amount: 'About $1 billion',
         detail: 'Early education acquisition announced in 2004, including assumed debt.',
         url: 'https://www.latimes.com/archives/la-xpm-2004-nov-09-fi-milken9-story.html',
       },
@@ -380,7 +380,7 @@ export const investorProfiles: InvestorProfile[] = [
       {
         company: 'Ingram Micro Commerce & Lifecycle Services',
         investor: 'CMA CGM',
-        amount: 'US$2.9 billion',
+        amount: '$2.9 billion',
         detail: 'Reported purchase price for most of the e-commerce logistics business in 2022.',
         url: 'https://www.cmacgm-group.com/en/news-media/second-quarter-2022-financial-results-accelerated-strategic-development-driven-groups',
       },
@@ -406,7 +406,7 @@ export const investorProfiles: InvestorProfile[] = [
       {
         company: 'Tricon Residential',
         investor: 'Blackstone Real Estate Partners and BREIT',
-        amount: 'US$3.5 billion',
+        amount: '$3.5 billion',
         detail: 'Equity transaction value when the rental housing company went private in 2024.',
         url: 'https://www.blackstone.com/news/press/blackstone-real-estate-completes-privatization-of-tricon/',
       },
