@@ -1,5 +1,71 @@
 [
   {
+    "date": "2026-12-23",
+    "category": "Industry Trends",
+    "image": "daily-insights/ai-industry-2026-12-23-1",
+    "imageAlt": "Illustration for Stabilizing Output Through Batch-Size Calibration",
+    "relatedServices": [
+      "manufacturing-consulting"
+    ],
+    "relatedArticles": [],
+    "title": "Stabilizing Output Through Batch-Size Calibration",
+    "summary": "Small manufacturers often struggle with uneven production flow. By shifting from massive runs to calibrated batch sizes, you can reduce work-in-progress inventory and improve responsiveness to order changes.",
+    "sections": [
+      [
+        "Identify Your Natural Cadence",
+        "Most small shops try to produce as much as possible at once to lower unit costs. However, this often hides inefficiencies and clogs the floor. Instead, start by calculating your daily demand rather than your equipment's maximum capacity. If you run a custom furniture shop, don't build ten tables at once if you only have the space and labor to finish two per day properly. Matching production to actual daily demand reduces clutter and keeps the team focused."
+      ],
+      [
+        "Minimize Transitions Through Grouping",
+        "Setups and changeovers are the primary killers of manufacturing momentum. If you make soap, group your production batches by scent or base oil type to minimize the need for cleaning equipment between runs. A concrete step is to organize your production schedule by common attributes rather than just arrival date. When you minimize the frequency of machine resets, you naturally increase your actual output volume without needing to purchase additional equipment or hire more staff."
+      ],
+      [
+        "Balance Inventory Against Agility",
+        "Too much inventory acts as a physical barrier to identifying defects. By keeping batch sizes smaller, a mistake made early in the process is identified after only five units rather than fifty. Implement a 'pull' system where the next workstation only receives new components when they have cleared their current queue. This keeps the flow moving and highlights exactly where bottlenecks exist, allowing you to resolve specific equipment or labor issues before they cascade into larger operational failures."
+      ]
+    ],
+    "keyTakeaways": [
+      "Align batch sizes with daily output capacity to reduce clutter.",
+      "Cluster similar tasks to decrease time lost on machine resets."
+    ],
+    "slug": "ai-industry-2026-12-23-1",
+    "readTime": "2 min read",
+    "aiGenerated": true
+  },
+  {
+    "date": "2026-12-23",
+    "category": "Operations & Supply Chain",
+    "image": "daily-insights/ai-industry-2026-12-23-2",
+    "imageAlt": "Illustration for Mitigating Procurement Risks Through Supplier Segmentation",
+    "relatedServices": [
+      "supply-chain-operations"
+    ],
+    "relatedArticles": [],
+    "title": "Mitigating Procurement Risks Through Supplier Segmentation",
+    "summary": "Relying on a single vendor for critical supplies creates high vulnerability. This guide explains how to segment your supplier base to protect your business from sudden shortages or disruptions.",
+    "sections": [
+      [
+        "Categorize Your Dependencies",
+        "Not every item you purchase requires the same level of security. Create a list of your supplies and categorize them by impact. Critical items are those that, if missing, halt production immediately. Non-critical items are those with many available substitutes. For example, a specialized microchip for a electronics manufacturer is critical, while basic shipping boxes are not. By clearly identifying your high-stakes dependencies, you can focus your limited time and resources on securing the items that truly threaten business continuity."
+      ],
+      [
+        "Diversify Based on Geographic Risk",
+        "A common mistake is sourcing all key components from vendors located in the same geographic region. If a regional weather event or logistical strike occurs, your entire supply chain collapses. Aim to have at least one local or regional backup for every critical input. Even if the backup is slightly more expensive, the cost acts as an insurance policy. Maintain a small, consistent volume of orders with this backup vendor to keep the relationship active and your account in good standing."
+      ],
+      [
+        "Formalize Communication Protocols",
+        "When a shortage hits, vendors prioritize their most communicative and organized clients. Establish a recurring touchpoint with your primary suppliers to share your future demand forecasts. When a supplier knows your needs months in advance, they can adjust their own procurement to support you. Additionally, create a 'break-glass' plan for every critical input that details exactly who to call and what alternative materials are acceptable if your primary source is unable to deliver on time."
+      ]
+    ],
+    "keyTakeaways": [
+      "Prioritize vendor security efforts for items that halt production.",
+      "Distribute supply sources across different regions to avoid localized failures."
+    ],
+    "slug": "ai-industry-2026-12-23-2",
+    "readTime": "2 min read",
+    "aiGenerated": true
+  },
+  {
     "date": "2026-12-22",
     "category": "Industry Trends",
     "image": "daily-insights/ai-industry-2026-12-22-1",
