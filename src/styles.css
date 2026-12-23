@@ -2391,6 +2391,18 @@ main:focus {
 .article-banner {
   padding-block: 40px 65px;
 }
+.article-banner .page-banner-image {
+  align-self: center;
+  min-height: 0;
+}
+.article-banner .page-banner-image picture {
+  position: static;
+  aspect-ratio: auto;
+}
+.article-banner .page-banner-image img {
+  height: auto;
+  object-fit: contain;
+}
 .article-heading h1 {
   font-size: clamp(2.15rem, 3.4vw, 3.65rem);
   margin-top: 25px;
