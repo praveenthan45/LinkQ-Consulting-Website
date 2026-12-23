@@ -1,5 +1,71 @@
 [
   {
+    "date": "2026-12-24",
+    "category": "Operations & Supply Chain",
+    "image": "daily-insights/ai-industry-2026-12-24-1",
+    "imageAlt": "Illustration for Protecting Operations Through Multi-Tiered Inventory Visibility",
+    "relatedServices": [
+      "supply-chain-operations"
+    ],
+    "relatedArticles": [],
+    "title": "Protecting Operations Through Multi-Tiered Inventory Visibility",
+    "summary": "This guide outlines how to maintain consistent supply flow by mapping out secondary and tertiary material sources to prevent production stoppages.",
+    "sections": [
+      [
+        "Map Your Secondary Dependence",
+        "Many small businesses mistakenly assume their primary vendor is their only source. To improve stability, identify where your primary vendor sources their own components. If you produce custom furniture, list your wood supplier, then identify who provides their finish oils or fasteners. By understanding these deeper tiers, you can spot potential delays before they reach your shop floor. Create a simple spreadsheet listing each critical component, its primary source, and a verified alternative supplier for each."
+      ],
+      [
+        "Establish Low-Volume Relationships",
+        "You do not need to buy all your materials from secondary sources to maintain a connection. Instead, place small, consistent quarterly orders with backup vendors. This keeps your account active and ensures you are in their system if a sudden crisis forces you to move your primary volume to them. For example, a local bakery might buy 90% of their flour from a regional distributor but keep a small account with a local organic mill to ensure consistent access."
+      ],
+      [
+        "Develop Trigger-Based Switching Protocols",
+        "Do not wait for a complete supply failure to switch vendors. Establish clear, objective triggers for activating your backup logistics. A trigger might be a price increase exceeding 15% or a lead time that slips beyond three weeks. By defining these parameters in advance, you remove emotional hesitation during stressful market shifts. When a trigger is hit, your team knows exactly when to execute the pre-planned shift to an alternative vendor, ensuring production continues with minimal disruption."
+      ]
+    ],
+    "keyTakeaways": [
+      "Audit the supply chain beyond your immediate vendors to identify hidden dependencies.",
+      "Maintain active, low-volume accounts with secondary suppliers to ensure priority during shortages."
+    ],
+    "slug": "ai-industry-2026-12-24-1",
+    "readTime": "2 min read",
+    "aiGenerated": true
+  },
+  {
+    "date": "2026-12-24",
+    "category": "Technology & AI",
+    "image": "daily-insights/ai-industry-2026-12-24-2",
+    "imageAlt": "Illustration for Standardizing Internal Procedures Through AI-Generated Documentation",
+    "relatedServices": [
+      "data-analytics-ai"
+    ],
+    "relatedArticles": [],
+    "title": "Standardizing Internal Procedures Through AI-Generated Documentation",
+    "summary": "Learn how to use AI tools to convert informal tribal knowledge into structured standard operating procedures for new and existing staff.",
+    "sections": [
+      [
+        "Capture Knowledge Through Audio Transcription",
+        "Small business owners often possess deep knowledge that exists only in their heads. To scale, use AI transcription tools to record yourself performing a routine task, such as processing a refund or handling inventory intake. As you perform the work, talk through the logic behind your steps. The AI will generate a transcript, which you can then polish into a formal manual. This captures the 'why' behind your decisions, which is often lost in traditional written guides."
+      ],
+      [
+        "Convert Raw Notes into Structured Checklists",
+        "Once you have a transcript of your workflow, feed the text into an AI model with instructions to format it into a step-by-step checklist. Ask the tool to simplify the language and remove technical jargon to ensure it is accessible to new employees. If you are documenting a customer service response, ask the AI to categorize the steps into 'Preparation,' 'Execution,' and 'Follow-up.' This transforms a long, disorganized brain dump into a professional, actionable reference document for your team."
+      ],
+      [
+        "Iterate Based on Staff Questions",
+        "A manual is useless if it does not answer the questions your team actually has. When an employee asks for clarification on a process, do not just answer verbally. Provide the answer and then use that exchange to update your documentation. Feed the new information into your AI tool to integrate it into the existing checklist. Over time, your documentation becomes a living knowledge base that evolves alongside your business needs, reducing the need for constant, repetitive supervision from management."
+      ]
+    ],
+    "keyTakeaways": [
+      "Use audio-to-text AI to capture undocumented processes quickly without writing from scratch.",
+      "Treat AI-generated documentation as a living asset that you update with every recurring employee question."
+    ],
+    "slug": "ai-industry-2026-12-24-2",
+    "readTime": "2 min read",
+    "aiGenerated": true
+  },
+  {
     "date": "2026-12-23",
     "category": "Industry Trends",
     "image": "daily-insights/ai-industry-2026-12-23-1",
