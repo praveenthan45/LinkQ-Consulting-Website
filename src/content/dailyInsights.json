@@ -1,5 +1,77 @@
 [
   {
+    "date": "2026-12-27",
+    "category": "Industry Trends",
+    "image": "daily-insights/ai-industry-2026-12-27-1",
+    "imageAlt": "BRKM Computer lab",
+    "relatedServices": [
+      "education-consulting"
+    ],
+    "relatedArticles": [],
+    "title": "Closing Feedback Loops in Remote Learning Platforms",
+    "summary": "Educational technology businesses often struggle with high user attrition due to a lack of meaningful engagement. This guide focuses on implementing persistent feedback loops to improve student retention and course completion rates.",
+    "sections": [
+      [
+        "Identify Key Drop-off Points",
+        "Start by analyzing where your users stop engaging with your content. For a coding platform, this might be a specific complex module in the middle of a course. Review session logs to see if students spend too long on a single screen before exiting. By pinpointing these friction points, you can shift from general improvements to specific, high-impact changes. Treat these drop-offs not as failures, but as signals indicating exactly where your curriculum needs additional scaffolding or simpler explanations."
+      ],
+      [
+        "Implement Just-in-Time Check-ins",
+        "Instead of waiting for an end-of-course survey, embed brief, automated prompts during the learning process. For example, if a user spends double the expected time on a lesson, trigger a pop-up asking if they need a hint or a summary. This proactive support keeps the user moving forward rather than getting stuck and feeling frustrated. These micro-interactions build trust and show the student that the platform is actively supporting their unique progress in real time."
+      ],
+      [
+        "Visualize Progress Beyond Percentages",
+        "Static progress bars often feel discouraging to struggling students. Replace them with visual milestones that emphasize growth rather than just completion. If a student finishes a difficult logic puzzle, display a badge that identifies the specific skill mastered. This shifts the focus from 'how much is left' to 'what have I learned.' By validating small successes, you maintain momentum and keep students motivated to continue even when the material becomes challenging."
+      ]
+    ],
+    "keyTakeaways": [
+      "Focus on specific friction points rather than general content updates.",
+      "Use real-time, helpful prompts to prevent user frustration before they exit."
+    ],
+    "slug": "ai-industry-2026-12-27-1",
+    "readTime": "2 min read",
+    "aiGenerated": true,
+    "imageCredit": {
+      "title": "BRKM Computer lab",
+      "creator": "Keiran Diksa",
+      "url": "https://commons.wikimedia.org/w/index.php?curid=82011266",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  {
+    "date": "2026-12-27",
+    "category": "Industry Trends",
+    "image": "daily-insights/ai-industry-2026-12-27-2",
+    "imageAlt": "Illustration for Optimizing Workstations for Multi-Product Flexibility",
+    "relatedServices": [
+      "manufacturing-consulting"
+    ],
+    "relatedArticles": [],
+    "title": "Optimizing Workstations for Multi-Product Flexibility",
+    "summary": "For small manufacturers producing varied goods, rigid assembly lines often lead to downtime during changeovers. This guide outlines how to design modular workstations to improve agility and throughput.",
+    "sections": [
+      [
+        "Standardize Tool Accessibility",
+        "Analyze the tools required for your three most common products. Create a shared shadow board system where every tool has a fixed home, regardless of which product is currently on the line. By standardizing the location of essential items like hex keys, calipers, and tape guns, you eliminate the time operators spend searching for equipment. This consistency reduces mental load and ensures that the transition between product runs is seamless and focused on productivity rather than logistics."
+      ],
+      [
+        "Design Modular Assembly Surfaces",
+        "Move away from fixed-position benches toward mobile, height-adjustable tables. A small furniture workshop might find that a tall, narrow table works best for staining chair legs, while a wide, flat table is necessary for assembly. By using locking casters and modular jigs, operators can quickly reconfigure the workspace to match the specific geometry of the current job. This physical flexibility allows your shop to handle diverse product sizes without permanent structural changes or lengthy setup delays."
+      ],
+      [
+        "Implement Visual Setup Guides",
+        "Create simple, laminated instruction cards that hook onto each workstation. These cards should detail the layout configuration for each product type. If an operator is switching from a custom clock assembly to a lamp assembly, the guide shows exactly where to place bins and components. This visual reference removes the guesswork and ensures that every setup follows a proven, efficient pattern. It transforms the changeover process into a repeatable, low-stress routine that anyone on the team can execute."
+      ]
+    ],
+    "keyTakeaways": [
+      "Standardize tool placement across all product types to reduce search time.",
+      "Use mobile workstations and visual guides to enable rapid changeovers."
+    ],
+    "slug": "ai-industry-2026-12-27-2",
+    "readTime": "2 min read",
+    "aiGenerated": true
+  },
+  {
     "date": "2026-12-26",
     "category": "Industry Trends",
     "image": "daily-insights/source-fr-2026-26181",
