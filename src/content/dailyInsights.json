@@ -1,5 +1,77 @@
 [
   {
+    "date": "2026-12-28",
+    "category": "Industry Trends",
+    "image": "daily-insights/ai-industry-2026-12-28-1",
+    "imageAlt": "Illustration for Reducing Setup Downtime Through Quick-Change Tooling",
+    "relatedServices": [
+      "manufacturing-consulting"
+    ],
+    "relatedArticles": [],
+    "title": "Reducing Setup Downtime Through Quick-Change Tooling",
+    "summary": "Learn how small-scale manufacturers can increase daily output by implementing standardized tool-mounting systems to minimize machine idle time between production runs.",
+    "sections": [
+      [
+        "Identify the Setup Bottleneck",
+        "Start by observing a single production changeover from start to finish. Use a stopwatch to track the time spent finding tools, adjusting alignment, and waiting for machine calibration. For a custom furniture maker, this might reveal that craftsmen spend forty minutes searching for specific clamps and jigs between projects. Documenting every minute spent not actively cutting wood is the first step in recognizing how much potential capacity is currently hidden within your daily machine idle time."
+      ],
+      [
+        "Standardize Mounting Interfaces",
+        "Replace improvised mounting methods with standardized, quick-release systems that allow tools to be swapped without manual measurement. If you operate a small metal shop, instead of bolting fixtures directly to the machine bed, use a standardized base plate system. This allows operators to pre-assemble the next job on a separate bench while the machine is still running. By creating a unified interface for all attachments, you turn a complex mechanical adjustment into a simple, repeatable click-in process."
+      ],
+      [
+        "Develop a Changeover Toolkit",
+        "Create a dedicated kit that contains every wrench, spacer, and alignment guide needed for specific transitions. Place these tools on a mobile cart assigned to the machine, rather than keeping them in a central tool chest across the workshop. For instance, a small packaging company can group all materials for a label change into one labeled box. When the machine stops, the operator has every necessary component within arm's reach, eliminating the need to leave the workstation."
+      ]
+    ],
+    "keyTakeaways": [
+      "Pre-assemble secondary fixtures away from the machine to maximize active production time.",
+      "Store setup-specific tools on mobile carts to eliminate travel time during changeovers."
+    ],
+    "slug": "ai-industry-2026-12-28-1",
+    "readTime": "2 min read",
+    "aiGenerated": true
+  },
+  {
+    "date": "2026-12-28",
+    "category": "Operations & Supply Chain",
+    "image": "daily-insights/ai-industry-2026-12-28-2",
+    "imageAlt": "Colon - Container Port (3169906461)",
+    "relatedServices": [
+      "supply-chain-operations"
+    ],
+    "relatedArticles": [],
+    "title": "Strengthening Supply Continuity via Local Secondary Sources",
+    "summary": "Practical strategies for small businesses to insulate their production schedules from global shipping delays by cultivating a local secondary vendor network.",
+    "sections": [
+      [
+        "Audit Your Critical Inputs",
+        "Categorize your raw materials by how easily they can be sourced from nearby partners versus those that require long-haul logistics. A local bakery might source specialty imported flour from afar but realize that high-quality, generic packaging could be sourced from a local printer. By identifying which inputs are easily interchangeable, you gain clarity on where you are most vulnerable to shipping interruptions. Map out these dependencies to determine which items are candidates for local backup sourcing."
+      ],
+      [
+        "Cultivate Geographic Diversity",
+        "Reach out to suppliers within a one-hundred-mile radius to establish a basic business relationship, even if their pricing is slightly higher than your primary source. Use these secondary partners for small, irregular orders to keep their contact info active and their processes familiar. For example, a small electronics assembler could maintain a relationship with a local laser-cutting shop for small metal casings. This provides an immediate, reliable lifeline if your primary overseas supplier faces a sudden logistics halt."
+      ],
+      [
+        "Test the Local Hand-Off",
+        "Once a secondary supplier is identified, conduct a trial run to ensure their communication and quality meet your operational standards. Do not wait for a crisis to discover a mismatch in file formats or delivery windows. A boutique clothing brand might order a small batch of buttons from a local artisan to verify the turnaround speed. This practical validation confirms that your emergency plan is functional, ensuring that you can pivot your supply chain seamlessly when urgent demand spikes occur."
+      ]
+    ],
+    "keyTakeaways": [
+      "Prioritize sourcing commodity items from local suppliers to act as a buffer against long-distance logistics failures.",
+      "Maintain active secondary relationships through small, recurring orders to ensure immediate availability during emergencies."
+    ],
+    "slug": "ai-industry-2026-12-28-2",
+    "readTime": "2 min read",
+    "aiGenerated": true,
+    "imageCredit": {
+      "title": "Colon - Container Port (3169906461)",
+      "creator": "Roger W from Sarasota, Florida, U.S.A.",
+      "url": "https://commons.wikimedia.org/w/index.php?curid=54253461",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+    }
+  },
+  {
     "date": "2026-12-27",
     "category": "Industry Trends",
     "image": "daily-insights/ai-industry-2026-12-27-1",
