@@ -10,6 +10,7 @@ import { db } from './db.js';
 import { emailConfigured, sendNotification } from './mail.js';
 import { getEventListing } from './events.js';
 import { getOrganizerArtwork } from './event-artwork.js';
+import { getInvestorUpdates } from './investor-updates.js';
 import {
   getDynamicInsightImage,
   getDynamicInsights,
@@ -95,6 +96,10 @@ export function createApp({
       console.warn('insight_listing_unavailable');
     }
     return res.status(503).json({ message: 'Insights feed is temporarily unavailable.' });
+  });
+  app.get('/api/investor-updates', async (_req, res) => {
+    const updates = await getInvestorUpdates();
+    return res.set('Cache-Control', 'public, max-age=300').json(updates);
   });
   app.get('/api/insights/:slug/image', async (req, res) => {
     if (!/^[a-z0-9-]{1,200}$/.test(req.params.slug)) return res.sendStatus(404);

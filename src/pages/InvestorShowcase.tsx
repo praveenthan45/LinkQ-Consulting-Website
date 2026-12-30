@@ -7,7 +7,7 @@ const followOnCount = ventures.filter((venture) => venture.status === 'Follow-on
 const sampleMetrics = [
   { label: 'Portfolio ventures', value: ventures.length },
   { label: 'Illustrative funding', value: `$${sampleFunding}M` },
-  { label: 'Markets represented', value: new Set(ventures.map((venture) => venture.market)).size },
+  { label: 'States represented', value: new Set(ventures.map((venture) => venture.state)).size },
   { label: 'Industry groups', value: samplePortfolio.length },
   { label: 'Follow-on examples', value: followOnCount },
 ];

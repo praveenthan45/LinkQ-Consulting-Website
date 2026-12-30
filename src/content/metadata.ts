@@ -49,8 +49,8 @@ const titles: Record<string, [string, string]> = {
     'Browse upcoming international trade fairs and conferences by industry, date, and event type, with links to the organizers.',
   ],
   '/investor': [
-    'Global investors in the market',
-    'Explore five global investor profiles with net worth estimates, sourced deals, and an illustrative portfolio.',
+    'Investors in India and Tamil Nadu',
+    'Explore five Indian business leaders and their investments, with a focus on Tamil Nadu, sourced deal values, and net worth estimates.',
   ],
   '/contact': [
     'Start a conversation',
@@ -93,7 +93,7 @@ export function getPageMeta(path: string) {
   return {
     title: path === '/' ? `${brandName} | ${entry[0]}` : `${entry[0]} | ${brandName}`,
     description: entry[1],
-    image: `${siteUrl}/images/${s?.coverImage || ind?.heroImage || ind?.image || a?.image || (path === '/collaboration' ? 'collab-hero' : path.startsWith('/events') ? 'events-forum' : path.startsWith('/insights') ? 'insight-manufacturing' : path === '/investor' ? 'investor-hero' : 'hero')}.webp`,
+    image: `${siteUrl}/images/${s?.coverImage || ind?.heroImage || ind?.image || a?.image || (path === '/collaboration' ? 'collab-hero' : path.startsWith('/events') ? 'events-forum' : path.startsWith('/insights') ? 'insight-manufacturing' : path === '/investor' ? 'investor-hero-india' : 'hero')}.webp`,
     canonical,
     noindex: !canonical,
     service: s,
