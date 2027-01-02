@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { insightTitleKey } from '../shared/insights.js';
 
 const plainText = (minimum: number, maximum: number) =>
   z
@@ -90,7 +91,6 @@ async function requestDrafts(
   }
 }
 
-const titleKey = (title: string) => title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
 const maxDraftAttempts = 3;
 type Draft = Omit<z.infer<typeof article>, 'sections'> & { sections: [string, string][] };
 
@@ -101,7 +101,7 @@ export async function generateInsightFallback(
   fetcher: typeof fetch = fetch,
   logger: Pick<Console, 'warn'> = console,
 ) {
-  const seen = new Set(existingTitles.map(titleKey));
+  const seen = new Set(existingTitles.map(insightTitleKey));
   const avoidNext = new Set<string>();
   const accepted = new Map<number, Draft>();
   let pending = topics.map((_, index) => index);
@@ -124,7 +124,7 @@ export async function generateInsightFallback(
     const retry: number[] = [];
     for (const [index, draft] of drafts.entries()) {
       const topicIndex = pending[index];
-      const key = titleKey(draft.title);
+      const key = insightTitleKey(draft.title);
       avoidNext.add(draft.title);
       if (!key || seen.has(key)) {
         retry.push(topicIndex);

@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { insights, type InsightArticleData } from '../src/content/insights.js';
+import { insightListingSchema } from '../shared/insights.js';
 import {
   getIndiaDateString,
   prepareDailyInsightsBatch,
@@ -10,10 +11,24 @@ const archive = new URL('../src/content/dailyInsights.json', import.meta.url);
 const date = getIndiaDateString();
 const dryRun = process.argv.includes('--dry-run');
 
+async function readLiveInsights() {
+  const url = process.env.INSIGHTS_LIVE_FEED_URL;
+  if (!url) return [];
+  try {
+    const response = await fetch(url, { signal: AbortSignal.timeout(8000) });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return insightListingSchema.parse(await response.json()).insights;
+  } catch (error) {
+    console.warn('Live Insights feed unavailable. Continuing with the GitHub archive.', error);
+    return [];
+  }
+}
+
 async function publish() {
   const saved: InsightArticleData[] = JSON.parse(await readFile(archive, 'utf8'));
+  const live = await readLiveInsights();
   const existingMap = new Map<string, InsightArticleData>();
-  for (const article of [...saved, ...insights]) {
+  for (const article of [...saved, ...insights, ...live]) {
     existingMap.set(article.slug, article);
   }
   const existingArticles = [...existingMap.values()];
@@ -41,8 +56,7 @@ async function publish() {
     return;
   }
   if (!result.posts.length) {
-    console.log('No eligible source notices. Set GEMINI_API_KEY to enable the AI fallback.');
-    return;
+    throw new Error(`No Insights were prepared for ${date}. Check source availability and the Gemini fallback.`);
   }
   if (dryRun) {
     console.log(

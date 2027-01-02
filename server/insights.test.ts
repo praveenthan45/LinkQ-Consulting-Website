@@ -61,7 +61,7 @@ function buildMockFetcher(publicationDate: string, docNumber = '2026-99901') {
           { status: 200 },
         );
       }
-      return new Response(JSON.stringify({ results: [] }), { status: 200 });
+      return Response.json({ count: 0 });
     }
     if (url === `https://www.federalregister.gov/api/v1/documents/${docNumber}.json`) {
       return new Response(
@@ -122,6 +122,20 @@ describe('Automatic Insights publishing engine', () => {
     });
     expect(result.skippedReason).toBe('already_published');
     expect(result.posts).toHaveLength(0);
+  });
+
+  it('publishes a distinct federal notice even when its official title matches an older post', async () => {
+    const title = 'Manufacturing Production and Industrial Readiness Review';
+    const result = await prepareDailyInsightsBatch({
+      date: '2099-06-15',
+      existingArticles: [{ slug: 'source-fr-2099-77700', title, date: '2099-06-13' }],
+      fetcher: buildMockFetcher('2099-06-14', '2099-77701'),
+      skipCovers: true,
+    });
+
+    expect(result.posts.map(({ article }) => [article.slug, article.title])).toEqual([
+      ['source-fr-2099-77701', `${title} (FR Doc. 2099-77701)`],
+    ]);
   });
 });
 

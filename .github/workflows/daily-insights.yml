@@ -32,6 +32,7 @@ jobs:
       - name: Collect and prepare today's posts
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          INSIGHTS_LIVE_FEED_URL: https://linkqglobal.com/api/insights
         run: npx --no-install tsx scripts/publish-insights.ts
       - name: Verify and publish
         run: |

@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import type { InsightArticleData } from '../shared/insights.js';
+import { insightTitleKey, type InsightArticleData } from '../shared/insights.js';
 import { generateInsightFallback } from './insights-fallback.js';
 import { createInsightCover, insightImageFingerprint } from './insights-images.js';
 import { collectPhoto } from './insights-media.js';
@@ -56,6 +56,11 @@ const sourceItem = z.object({
   }),
 });
 
+const sourceListing = z.union([
+  z.object({ results: z.array(z.unknown()) }),
+  z.object({ count: z.literal(0) }).transform(() => ({ results: [] })),
+]);
+
 export function getIndiaDateString(now: Date = new Date()): string {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(now);
 }
@@ -86,7 +91,7 @@ async function collectTopic(
   for (const field of Object.keys(sourceItem.shape)) url.searchParams.append('fields[]', field);
   const response = await fetcher(url, { signal: AbortSignal.timeout(15_000) });
   if (!response.ok) throw new Error(`Federal Register request returned ${response.status}`);
-  const { results } = z.object({ results: z.array(z.unknown()) }).parse(await response.json());
+  const { results } = sourceListing.parse(await response.json());
   return results.flatMap((item) => {
     const result = sourceItem.safeParse(item);
     if (!result.success || result.data.publication_date < earliest || result.data.publication_date > date) {
@@ -149,6 +154,7 @@ export async function prepareDailyInsightsBatch({
   }
 
   const seenSlugs = new Set(existingArticles.map((article) => article.slug));
+  const seenTitles = new Set(existingArticles.map(({ title }) => insightTitleKey(title)));
   const seenUrls = new Set(
     existingArticles.flatMap((article) => [
       ...(article.source?.url ? [article.source.url] : []),
@@ -177,18 +183,24 @@ export async function prepareDailyInsightsBatch({
     for (const { topic, item } of candidates) {
       const slug = `source-fr-${item.document_number.toLowerCase()}`;
       if (seenSlugs.has(slug) || seenUrls.has(item.html_url)) continue;
+      const title = seenTitles.has(insightTitleKey(item.title))
+        ? `${item.title} (FR Doc. ${item.document_number})`
+        : item.title;
+      const titleKey = insightTitleKey(title);
+      if (seenTitles.has(titleKey)) continue;
       if (sourceAttempts >= 6) break;
       sourceAttempts++;
       seenSlugs.add(slug);
       seenUrls.add(item.html_url);
       try {
         const content = await expandSourceNotice(item.document_number, topic.term, fetcher);
+        seenTitles.add(titleKey);
         selectedPosts.push({
           topic,
           article: {
             ...baseArticle(topic, date),
             slug,
-            title: item.title,
+            title,
             ...content,
           },
         });

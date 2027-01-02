@@ -59,3 +59,7 @@ export const insightListingSchema = z.object({
 export type InsightCategory = z.infer<typeof insightCategorySchema>;
 export type InsightArticleData = z.infer<typeof insightArticleSchema>;
 export type InsightListing = z.infer<typeof insightListingSchema>;
+
+export function insightTitleKey(title: string) {
+  return title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+}
